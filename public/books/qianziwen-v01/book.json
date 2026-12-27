@@ -1,22 +1,130 @@
 {
   "id": "qianziwen-v01",
   "title": "千字文",
-  "subtitle": "周兴嗣 · 原文 · 注音 · 朗读",
-  "description": "全文分为十六段，配有拼音和逐字跟读。",
+  "subtitle": "周兴嗣 · 十六段 · 注音 · 朗读",
+  "description": "全书十六段，可分段选读或连续听读。每段配有拼音、逐字跟读和白话解释。",
   "author": "周兴嗣",
   "dynasty": "南朝梁",
   "edition": null,
   "language": "zh-CN",
   "reading_mode": "modern_standard_mandarin",
   "audio": {
-    "format": "mp3"
+    "src": "audio/chapter-001.mp3",
+    "duration_ms": 364000,
+    "format": "mp3",
+    "mode": "continuous"
   },
   "chapters": [
     {
       "id": "01a2b551-5c6e-729b-bdb0-31c4da687a27",
       "order": 1,
-      "title": "千字文",
+      "title": "天地玄黄，宇宙洪荒",
       "content": "chapters/chapter-001.json",
+      "audio": "audio/chapter-001.mp3"
+    },
+    {
+      "id": "01a2b551-5c74-774c-b329-4b280ad442ea",
+      "order": 2,
+      "title": "海咸河淡，鳞潜羽翔",
+      "content": "chapters/chapter-002.json",
+      "audio": "audio/chapter-001.mp3"
+    },
+    {
+      "id": "01a2b551-5c77-70d3-b51f-672fb2d173fa",
+      "order": 3,
+      "title": "盖此身发，四大五常",
+      "content": "chapters/chapter-003.json",
+      "audio": "audio/chapter-001.mp3"
+    },
+    {
+      "id": "01a2b551-5c7a-7505-abcd-3a4591fdb195",
+      "order": 4,
+      "title": "德建名立，形端表正",
+      "content": "chapters/chapter-004.json",
+      "audio": "audio/chapter-001.mp3"
+    },
+    {
+      "id": "01a2b551-5c7b-717b-be48-9c7b9f9eb04b",
+      "order": 5,
+      "title": "资父事君，曰严与敬",
+      "content": "chapters/chapter-005.json",
+      "audio": "audio/chapter-001.mp3"
+    },
+    {
+      "id": "01a2b551-5c7d-7381-a925-cece6467f86a",
+      "order": 6,
+      "title": "学优登仕，摄职从政",
+      "content": "chapters/chapter-006.json",
+      "audio": "audio/chapter-001.mp3"
+    },
+    {
+      "id": "01a2b551-5c7f-774a-94a6-3a4ee3cd84bb",
+      "order": 7,
+      "title": "仁慈隐恻，造次弗离",
+      "content": "chapters/chapter-007.json",
+      "audio": "audio/chapter-001.mp3"
+    },
+    {
+      "id": "01a2b551-5c80-71e0-8ef2-7a9537c31d41",
+      "order": 8,
+      "title": "都邑华夏，东西二京",
+      "content": "chapters/chapter-008.json",
+      "audio": "audio/chapter-001.mp3"
+    },
+    {
+      "id": "01a2b551-5c82-74ca-a02a-f77ca5b44fd3",
+      "order": 9,
+      "title": "右通广内，左达承明",
+      "content": "chapters/chapter-009.json",
+      "audio": "audio/chapter-001.mp3"
+    },
+    {
+      "id": "01a2b551-5c84-73b3-8d07-5eba1c0b7853",
+      "order": 10,
+      "title": "磻溪伊尹，佐时阿衡",
+      "content": "chapters/chapter-010.json",
+      "audio": "audio/chapter-001.mp3"
+    },
+    {
+      "id": "01a2b551-5c87-7424-b3cc-7bbfe43888f2",
+      "order": 11,
+      "title": "九州禹迹，百郡秦并",
+      "content": "chapters/chapter-011.json",
+      "audio": "audio/chapter-001.mp3"
+    },
+    {
+      "id": "01a2b551-5c88-708d-9a53-6e6acaa4f98f",
+      "order": 12,
+      "title": "治本于农，务兹稼穑",
+      "content": "chapters/chapter-012.json",
+      "audio": "audio/chapter-001.mp3"
+    },
+    {
+      "id": "01a2b551-5c8a-70a6-b2a1-59f62a60e9ef",
+      "order": 13,
+      "title": "省躬讥诫，宠增抗极",
+      "content": "chapters/chapter-013.json",
+      "audio": "audio/chapter-001.mp3"
+    },
+    {
+      "id": "01a2b551-5c8c-72b8-9593-879fa2ae9a47",
+      "order": 14,
+      "title": "耽读玩市，寓目囊箱",
+      "content": "chapters/chapter-014.json",
+      "audio": "audio/chapter-001.mp3"
+    },
+    {
+      "id": "01a2b551-5c8f-718f-9593-7d1f2e8cd305",
+      "order": 15,
+      "title": "嫡后嗣续，祭祀烝尝",
+      "content": "chapters/chapter-015.json",
+      "audio": "audio/chapter-001.mp3"
+    },
+    {
+      "id": "01a2b551-5c91-7568-b1e0-68e609c4021f",
+      "order": 16,
+      "title": "年矢每催，曦晖朗曜",
+      "content": "chapters/chapter-016.json",
       "audio": "audio/chapter-001.mp3"
     }
   ]

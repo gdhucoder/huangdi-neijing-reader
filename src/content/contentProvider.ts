@@ -17,7 +17,11 @@ export function getReaderBook(bookId = DEFAULT_BOOK_ID): Promise<ReaderBook> {
   const book = getBookCatalog().then((catalog) => {
     const entry = catalog.find((candidate) => candidate.id === bookId)
     if (!entry) throw new Error('未找到这本书。')
-    return loadRawBundle(entry.path).then(adaptBundle)
+    return loadRawBundle(entry.path).then(adaptBundle).then((readerBook) => ({
+      ...readerBook,
+      subtitle: entry.subtitle ?? readerBook.subtitle,
+      description: entry.description ?? readerBook.description,
+    }))
   })
   cachedBooks.set(bookId, book)
   return book

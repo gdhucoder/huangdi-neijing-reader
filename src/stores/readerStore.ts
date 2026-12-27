@@ -1,4 +1,4 @@
-import type { ReadingProgress } from '../types/reader'
+import type { ReaderBook, ReadingProgress } from '../types/reader'
 
 const progressKey = 'huangdi-neijing-reader-progress-v2'
 const legacyProgressKey = 'huangdi-neijing-reader-progress'
@@ -28,6 +28,19 @@ export function readProgress(bookId?: string): ReadingProgress | null {
   const progress = readStoredMap()
   if (bookId) return progress[bookId] ?? null
   return Object.values(progress).sort((a, b) => b.updatedAt - a.updatedAt)[0] ?? null
+}
+
+// When a single recording is split into chapters, stable segment IDs still
+// locate the original bookmark. Its time was relative to the whole track.
+export function readBookProgress(book: ReaderBook): ReadingProgress | null {
+  const progress = readProgress(book.id)
+  if (!progress) return null
+  const current = book.chapters.find((chapter) => chapter.id === progress.chapterId)
+  if (current?.segments.some((segment) => segment.id === progress.segmentId)) return progress
+  const moved = book.chapters.find((chapter) =>
+    chapter.audioOffsetMs !== undefined && chapter.segments.some((segment) => segment.id === progress.segmentId))
+  if (!moved || moved.audioOffsetMs === undefined) return null
+  return { ...progress, chapterId: moved.id, audioPositionMs: Math.max(0, progress.audioPositionMs - moved.audioOffsetMs) }
 }
 
 export function saveProgress(progress: Omit<ReadingProgress, 'updatedAt'>): void {

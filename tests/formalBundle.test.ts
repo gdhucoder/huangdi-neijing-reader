@@ -6,7 +6,7 @@ import type { RawBundle } from '../src/content/bundleLoader'
 import { validPronunciation } from '../src/utils/pinyin'
 
 describe('formal AncientMedicalTTS bundle', () => {
-  it('includes the complete Thousand Character Classic with playable, annotated text', () => {
+  it('divides the Thousand Character Classic into 16 annotated sections on a single timeline', () => {
     const root = resolve(process.cwd(), 'public/books/qianziwen-v01')
     const catalog = JSON.parse(readFileSync(resolve(root, '../catalog.json'), 'utf8'))
     const manifest = JSON.parse(readFileSync(resolve(root, 'manifest.json'), 'utf8'))
@@ -18,15 +18,35 @@ describe('formal AncientMedicalTTS bundle', () => {
       expect(existsSync(resolve(root, entry.audio))).toBe(true)
       return chapter
     })
-    const [chapter] = adaptBundle({ manifest, book, chapters } as RawBundle).chapters
-    expect(chapter.timelineValid).toBe(true)
-    expect(chapter.segments).toHaveLength(16)
-    const characters = chapter.segments.flatMap((segment) => segment.text.match(/\p{Script=Han}/gu) ?? [])
-    expect(characters).toHaveLength(1000)
-    for (const segment of chapter.segments) {
+    const sections = adaptBundle({ manifest, book, chapters, baseUrl: '/books/qianziwen-v01/' } as RawBundle).chapters
+    expect(sections).toHaveLength(16)
+    expect(new Set(sections.map(({ id }) => id)).size).toBe(16)
+    expect(new Set(sections.map(({ segments }) => segments[0].translation)).size).toBe(16)
+    expect(sections.map(({ title }) => title.slice(0, 4))).toEqual([
+      '天地玄黄', '海咸河淡', '盖此身发', '德建名立', '资父事君', '学优登仕', '仁慈隐恻', '都邑华夏',
+      '右通广内', '磻溪伊尹', '九州禹迹', '治本于农', '省躬讥诫', '耽读玩市', '嫡后嗣续', '年矢每催',
+    ])
+    let offset = 0
+    let text = ''
+    for (const [index, chapter] of sections.entries()) {
+      expect(chapter.order).toBe(index + 1)
+      expect(chapter.audioUrl).toBe('/books/qianziwen-v01/audio/chapter-001.mp3')
+      expect(chapter.audioOffsetMs).toBe(offset)
+      expect(chapter.timelineValid).toBe(true)
+      expect(chapter.segments).toHaveLength(1)
+      const [segment] = chapter.segments
+      expect(segment.startMs).toBe(0)
+      expect(segment.endMs).toBeLessThanOrEqual(chapter.audioDurationMs!)
+      expect(segment.translation?.trim()).toBeTruthy()
+      expect(segment.text.startsWith(chapter.title)).toBe(true)
       expect(validPronunciation(segment.pronunciationTokens, segment.text)).toBe(true)
-      expect(segment.pronunciationTimings?.length).toBeGreaterThan(0)
+      expect(segment.pronunciationTimings?.map(({ text }) => text).join('')).toBe(segment.text)
+      expect(segment.pronunciationTimings?.at(-1)?.endMs).toBeLessThanOrEqual(segment.endMs!)
+      text += segment.text
+      offset += chapter.audioDurationMs!
     }
+    expect(offset).toBe(book.audio.duration_ms)
+    expect(text.match(/\p{Script=Han}/gu)).toHaveLength(1000)
   })
 
   it('adapts the imported six-chapter publication without changing its files', () => {

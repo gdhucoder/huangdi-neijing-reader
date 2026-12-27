@@ -1,0 +1,517 @@
+{
+  "id": "01a2b551-5c7a-7505-abcd-3a4591fdb195",
+  "order": 4,
+  "title": "德建名立，形端表正",
+  "collection": "千字文 · 第4段",
+  "subtitle": null,
+  "audio": {
+    "src": "audio/chapter-001.mp3",
+    "duration_ms": 12265,
+    "format": "mp3",
+    "offset_ms": 75335
+  },
+  "segments": [
+    {
+      "id": "01a2b551-5c7a-7505-abcd-3a4591fdb195",
+      "order": 1,
+      "text": "德建名立，形端表正。空谷传声，虚堂习听。祸因恶积，福缘善庆。尺璧非宝，寸阴是竞。",
+      "translation": "品德立住了，好名声才会跟着来。就像身子站直了，影子也端正。在空谷里喊一声，或在空屋里说句话，都能听见回声。人的所作所为也有回响，坏事做多了会招祸，善事积久了会带来福气。哪怕有一尺大的美玉，也比不上一寸光阴值得珍惜。",
+      "speak_enabled": true,
+      "start_ms": 0,
+      "end_ms": 12265,
+      "duration_ms": 12265,
+      "pronunciation": {
+        "tokens": [
+          {
+            "text": "德",
+            "reference_pinyin": "de2",
+            "confirmed_pinyin": "de2",
+            "forced": true
+          },
+          {
+            "text": "建",
+            "reference_pinyin": "jian4",
+            "confirmed_pinyin": "jian4",
+            "forced": true
+          },
+          {
+            "text": "名",
+            "reference_pinyin": "ming2",
+            "confirmed_pinyin": "ming2",
+            "forced": true
+          },
+          {
+            "text": "立",
+            "reference_pinyin": "li4",
+            "confirmed_pinyin": "li4",
+            "forced": true
+          },
+          {
+            "text": "，",
+            "reference_pinyin": null,
+            "confirmed_pinyin": null,
+            "forced": false
+          },
+          {
+            "text": "形",
+            "reference_pinyin": "xing2",
+            "confirmed_pinyin": "xing2",
+            "forced": true
+          },
+          {
+            "text": "端",
+            "reference_pinyin": "duan1",
+            "confirmed_pinyin": "duan1",
+            "forced": true
+          },
+          {
+            "text": "表",
+            "reference_pinyin": "biao3",
+            "confirmed_pinyin": "biao3",
+            "forced": true
+          },
+          {
+            "text": "正",
+            "reference_pinyin": "zheng4",
+            "confirmed_pinyin": "zheng4",
+            "forced": true
+          },
+          {
+            "text": "。",
+            "reference_pinyin": null,
+            "confirmed_pinyin": null,
+            "forced": false
+          },
+          {
+            "text": "空",
+            "reference_pinyin": "kong1",
+            "confirmed_pinyin": "kong1",
+            "forced": true
+          },
+          {
+            "text": "谷",
+            "reference_pinyin": "gu3",
+            "confirmed_pinyin": "gu3",
+            "forced": true
+          },
+          {
+            "text": "传",
+            "reference_pinyin": "chuan2",
+            "confirmed_pinyin": "chuan2",
+            "forced": true
+          },
+          {
+            "text": "声",
+            "reference_pinyin": "sheng1",
+            "confirmed_pinyin": "sheng1",
+            "forced": true
+          },
+          {
+            "text": "，",
+            "reference_pinyin": null,
+            "confirmed_pinyin": null,
+            "forced": false
+          },
+          {
+            "text": "虚",
+            "reference_pinyin": "xu1",
+            "confirmed_pinyin": "xu1",
+            "forced": true
+          },
+          {
+            "text": "堂",
+            "reference_pinyin": "tang2",
+            "confirmed_pinyin": "tang2",
+            "forced": true
+          },
+          {
+            "text": "习",
+            "reference_pinyin": "xi2",
+            "confirmed_pinyin": "xi2",
+            "forced": true
+          },
+          {
+            "text": "听",
+            "reference_pinyin": "ting1",
+            "confirmed_pinyin": "ting1",
+            "forced": true
+          },
+          {
+            "text": "。",
+            "reference_pinyin": null,
+            "confirmed_pinyin": null,
+            "forced": false
+          },
+          {
+            "text": "祸",
+            "reference_pinyin": "huo4",
+            "confirmed_pinyin": "huo4",
+            "forced": true
+          },
+          {
+            "text": "因",
+            "reference_pinyin": "yin1",
+            "confirmed_pinyin": "yin1",
+            "forced": true
+          },
+          {
+            "text": "恶",
+            "reference_pinyin": "e4",
+            "confirmed_pinyin": "e4",
+            "forced": true
+          },
+          {
+            "text": "积",
+            "reference_pinyin": "ji1",
+            "confirmed_pinyin": "ji1",
+            "forced": true
+          },
+          {
+            "text": "，",
+            "reference_pinyin": null,
+            "confirmed_pinyin": null,
+            "forced": false
+          },
+          {
+            "text": "福",
+            "reference_pinyin": "fu2",
+            "confirmed_pinyin": "fu2",
+            "forced": true
+          },
+          {
+            "text": "缘",
+            "reference_pinyin": "yuan2",
+            "confirmed_pinyin": "yuan2",
+            "forced": true
+          },
+          {
+            "text": "善",
+            "reference_pinyin": "shan4",
+            "confirmed_pinyin": "shan4",
+            "forced": true
+          },
+          {
+            "text": "庆",
+            "reference_pinyin": "qing4",
+            "confirmed_pinyin": "qing4",
+            "forced": true
+          },
+          {
+            "text": "。",
+            "reference_pinyin": null,
+            "confirmed_pinyin": null,
+            "forced": false
+          },
+          {
+            "text": "尺",
+            "reference_pinyin": "chi3",
+            "confirmed_pinyin": "chi3",
+            "forced": true
+          },
+          {
+            "text": "璧",
+            "reference_pinyin": "bi4",
+            "confirmed_pinyin": "bi4",
+            "forced": true
+          },
+          {
+            "text": "非",
+            "reference_pinyin": "fei1",
+            "confirmed_pinyin": "fei1",
+            "forced": true
+          },
+          {
+            "text": "宝",
+            "reference_pinyin": "bao3",
+            "confirmed_pinyin": "bao3",
+            "forced": true
+          },
+          {
+            "text": "，",
+            "reference_pinyin": null,
+            "confirmed_pinyin": null,
+            "forced": false
+          },
+          {
+            "text": "寸",
+            "reference_pinyin": "cun4",
+            "confirmed_pinyin": "cun4",
+            "forced": true
+          },
+          {
+            "text": "阴",
+            "reference_pinyin": "yin1",
+            "confirmed_pinyin": "yin1",
+            "forced": true
+          },
+          {
+            "text": "是",
+            "reference_pinyin": "shi4",
+            "confirmed_pinyin": "shi4",
+            "forced": true
+          },
+          {
+            "text": "竞",
+            "reference_pinyin": "jing4",
+            "confirmed_pinyin": "jing4",
+            "forced": true
+          },
+          {
+            "text": "。",
+            "reference_pinyin": null,
+            "confirmed_pinyin": null,
+            "forced": false
+          }
+        ],
+        "tts_actual": [
+          {
+            "text": "德",
+            "pinyin": "de2",
+            "begin_ms": 46,
+            "end_ms": 336
+          },
+          {
+            "text": "建",
+            "pinyin": "jian4",
+            "begin_ms": 336,
+            "end_ms": 534
+          },
+          {
+            "text": "名",
+            "pinyin": "ming2",
+            "begin_ms": 534,
+            "end_ms": 801
+          },
+          {
+            "text": "立",
+            "pinyin": "li4",
+            "begin_ms": 801,
+            "end_ms": 1056
+          },
+          {
+            "text": "，",
+            "pinyin": "PPP",
+            "begin_ms": 1056,
+            "end_ms": 1242
+          },
+          {
+            "text": "形",
+            "pinyin": "xing2",
+            "begin_ms": 1242,
+            "end_ms": 1613
+          },
+          {
+            "text": "端",
+            "pinyin": "duan1",
+            "begin_ms": 1613,
+            "end_ms": 1822
+          },
+          {
+            "text": "表",
+            "pinyin": "biao3",
+            "begin_ms": 1822,
+            "end_ms": 2136
+          },
+          {
+            "text": "正",
+            "pinyin": "zheng4",
+            "begin_ms": 2136,
+            "end_ms": 2368
+          },
+          {
+            "text": "。",
+            "pinyin": "PPP",
+            "begin_ms": 2368,
+            "end_ms": 2484
+          },
+          {
+            "text": "空",
+            "pinyin": "kong1",
+            "begin_ms": 2944,
+            "end_ms": 3246
+          },
+          {
+            "text": "谷",
+            "pinyin": "gu3",
+            "begin_ms": 3246,
+            "end_ms": 3467
+          },
+          {
+            "text": "传",
+            "pinyin": "chuan2",
+            "begin_ms": 3467,
+            "end_ms": 3711
+          },
+          {
+            "text": "声",
+            "pinyin": "sheng1",
+            "begin_ms": 3711,
+            "end_ms": 4082
+          },
+          {
+            "text": "，",
+            "pinyin": "PPP",
+            "begin_ms": 4082,
+            "end_ms": 4279
+          },
+          {
+            "text": "虚",
+            "pinyin": "xv1",
+            "begin_ms": 4279,
+            "end_ms": 4593
+          },
+          {
+            "text": "堂",
+            "pinyin": "tang2",
+            "begin_ms": 4593,
+            "end_ms": 4860
+          },
+          {
+            "text": "习",
+            "pinyin": "xi2",
+            "begin_ms": 4860,
+            "end_ms": 5115
+          },
+          {
+            "text": "听",
+            "pinyin": "ting1",
+            "begin_ms": 5115,
+            "end_ms": 5348
+          },
+          {
+            "text": "。",
+            "pinyin": "PPP",
+            "begin_ms": 5348,
+            "end_ms": 5464
+          },
+          {
+            "text": "祸",
+            "pinyin": "huo4",
+            "begin_ms": 5990,
+            "end_ms": 6373
+          },
+          {
+            "text": "因",
+            "pinyin": "yin1",
+            "begin_ms": 6373,
+            "end_ms": 6593
+          },
+          {
+            "text": "恶",
+            "pinyin": "e4",
+            "begin_ms": 6593,
+            "end_ms": 6802
+          },
+          {
+            "text": "积",
+            "pinyin": "ji1",
+            "begin_ms": 6802,
+            "end_ms": 7116
+          },
+          {
+            "text": "，",
+            "pinyin": "PPP",
+            "begin_ms": 7116,
+            "end_ms": 7313
+          },
+          {
+            "text": "福",
+            "pinyin": "fu2",
+            "begin_ms": 7313,
+            "end_ms": 7627
+          },
+          {
+            "text": "缘",
+            "pinyin": "yvan2",
+            "begin_ms": 7627,
+            "end_ms": 7813
+          },
+          {
+            "text": "善",
+            "pinyin": "shan4",
+            "begin_ms": 7813,
+            "end_ms": 8068
+          },
+          {
+            "text": "庆",
+            "pinyin": "qing4",
+            "begin_ms": 8068,
+            "end_ms": 8370
+          },
+          {
+            "text": "。",
+            "pinyin": "PPP",
+            "begin_ms": 8370,
+            "end_ms": 8463
+          },
+          {
+            "text": "尺",
+            "pinyin": "chi3",
+            "begin_ms": 9076,
+            "end_ms": 9413
+          },
+          {
+            "text": "璧",
+            "pinyin": "bi4",
+            "begin_ms": 9413,
+            "end_ms": 9634
+          },
+          {
+            "text": "非",
+            "pinyin": "fei1",
+            "begin_ms": 9634,
+            "end_ms": 9854
+          },
+          {
+            "text": "宝",
+            "pinyin": "bao3",
+            "begin_ms": 9854,
+            "end_ms": 10179
+          },
+          {
+            "text": "，",
+            "pinyin": "PPP",
+            "begin_ms": 10179,
+            "end_ms": 10365
+          },
+          {
+            "text": "寸",
+            "pinyin": "cun4",
+            "begin_ms": 10365,
+            "end_ms": 10632
+          },
+          {
+            "text": "阴",
+            "pinyin": "yin1",
+            "begin_ms": 10632,
+            "end_ms": 10853
+          },
+          {
+            "text": "是",
+            "pinyin": "shi4",
+            "begin_ms": 10853,
+            "end_ms": 11096
+          },
+          {
+            "text": "竞",
+            "pinyin": "jing4",
+            "begin_ms": 11096,
+            "end_ms": 11329
+          },
+          {
+            "text": "。",
+            "pinyin": "PPP",
+            "begin_ms": 11329,
+            "end_ms": 11433
+          },
+          {
+            "text": "",
+            "pinyin": "SIL",
+            "begin_ms": 11433,
+            "end_ms": 12264
+          }
+        ]
+      }
+    }
+  ]
+}

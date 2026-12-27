@@ -65,6 +65,7 @@ export interface ReadingProgress {
 }
 
 export interface ReaderSettings {
+  paper: 'warm' | 'jade' | 'night'
   fontSize: number
   showPinyin: boolean
   autoFollow: boolean

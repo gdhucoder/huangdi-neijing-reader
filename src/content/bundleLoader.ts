@@ -36,9 +36,11 @@ export async function loadBookCatalog(): Promise<RawCatalog> {
 
 export async function loadRawBundle(root = DEFAULT_BOOK_ROOT): Promise<RawBundle> {
   const baseUrl = contentBaseUrl(root)
-  // Start a new cache entry for the book and chapters that carry audio offsets.
+  // Keep a cached single-chapter edition from mixing with new chapter offsets.
+  const version = root === 'daodejing-v01' ? 'continuous-audio-1'
+    : root === 'qianziwen-v01' ? 'sections-1' : undefined
   const loadContent = <T>(path: string) => fetchJson<T>(
-    root === 'daodejing-v01' ? `${path}${path.includes('?') ? '&' : '?'}v=continuous-audio-1` : path,
+    version ? `${path}${path.includes('?') ? '&' : '?'}v=${version}` : path,
     baseUrl,
   )
   const manifest = await fetchJson<RawManifest>('manifest.json', baseUrl)

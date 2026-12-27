@@ -4,10 +4,11 @@ import { AudioPlayer } from '../audio/AudioPlayer'
 import { findActiveCharacterIndex } from '../audio/timeline'
 import { useChapterAudio } from '../audio/useChapterAudio'
 import { ChapterDirectory } from '../components/ChapterDirectory'
+import { Icon } from '../components/Icon'
 import { ReaderSettings } from '../components/ReaderSettings'
 import { getReaderBook } from '../content/contentProvider'
 import { ReaderText } from '../reader/ReaderText'
-import { readProgress, saveProgress } from '../stores/readerStore'
+import { readBookProgress, saveProgress } from '../stores/readerStore'
 import { useSettingsStore } from '../stores/settingsStore'
 import type { ReaderBook, ReaderChapter, ReaderSegment } from '../types/reader'
 import { DEFAULT_BOOK_ID } from '../utils/paths'
@@ -21,11 +22,23 @@ function scrollToFollowPosition(target: HTMLElement, behavior: ScrollBehavior = 
 
 export function ChapterPage() {
   const { bookId, chapterId } = useParams(); const routeBookId = bookId ?? DEFAULT_BOOK_ID; const navigate = useNavigate(); const location = useLocation(); const [book, setBook] = useState<ReaderBook | null>(null); const [error, setError] = useState<string | null>(null); const [activeSegmentId, setActiveSegmentId] = useState<string | null>(null); const [settingsOpen, setSettingsOpen] = useState(false); const [directoryOpen, setDirectoryOpen] = useState(false); const [pausedFollow, setPausedFollow] = useState(false)
-  const { fontSize, showPinyin, autoFollow, autoNextChapter, playbackRate } = useSettingsStore(); const lastSegment = useRef<ReaderSegment | null>(null); const lastPosition = useRef(0); const lastFollowSegmentId = useRef<string | null>(null)
+  const { paper, fontSize, showPinyin, autoFollow, autoNextChapter, playbackRate } = useSettingsStore()
+  const lastSegment = useRef<ReaderSegment | null>(null)
+  const lastPosition = useRef(0)
+  const lastFollowSegmentId = useRef<string | null>(null)
   const [listeningChapter, setListeningChapter] = useState<{ selectionKey: string; chapter: ReaderChapter } | null>(null)
+  const [speedOpen, setSpeedOpen] = useState(false)
   useEffect(() => { setBook(null); setError(null); getReaderBook(routeBookId).then(setBook).catch((reason: unknown) => { console.error(reason); setError(reason instanceof Error ? reason.message : '内容包无法加载。') }) }, [routeBookId])
   const selectedChapter = book?.chapters.find((candidate) => candidate.id === chapterId)
-  const continuousSelection = routeBookId === 'daodejing-v01' && selectedChapter?.audioOffsetMs !== undefined && selectedChapter.audioUrl ? selectedChapter : undefined
+  useEffect(() => {
+    const meta = document.querySelector<HTMLMetaElement>('meta[name="theme-color"]')
+    const page = document.querySelector('.chapter-page')
+    if (!meta || !page) return
+    const original = meta.content
+    meta.content = getComputedStyle(page).getPropertyValue('--bar').trim()
+    return () => { meta.content = original }
+  }, [paper, selectedChapter])
+  const continuousSelection = selectedChapter?.audioOffsetMs !== undefined && selectedChapter.audioUrl ? selectedChapter : undefined
   const wholeBookPlayback = Boolean(continuousSelection && autoNextChapter)
   const chapter = continuousSelection && listeningChapter?.selectionKey === location.key ? listeningChapter.chapter : selectedChapter
   const routeState = location.state as { restoreProgress?: boolean; autoPlay?: boolean } | null
@@ -47,9 +60,12 @@ export function ChapterPage() {
 
   const findContinuousChapter = useCallback((position: number) => {
     if (!continuousSelection || !book) return undefined
+    // Safari may report 75.3349999 after seeking to the 75,335 ms boundary.
+    // Compare at the same precision as the published timeline.
+    const positionMs = Math.round(position * 1000)
     return book.chapters.findLast((candidate) =>
       candidate.audioUrl === continuousSelection.audioUrl &&
-      candidate.audioOffsetMs !== undefined && position >= candidate.audioOffsetMs / 1000)
+      candidate.audioOffsetMs !== undefined && positionMs >= candidate.audioOffsetMs)
   }, [book, continuousSelection])
 
   const handleTimeUpdate = useCallback(() => {
@@ -64,7 +80,7 @@ export function ChapterPage() {
         if (currentChapter && currentChapter !== chapter) {
           setListeningChapter({ selectionKey: location.key, chapter: currentChapter })
         }
-      } else if (nextOffsetMs !== undefined && element.currentTime >= nextOffsetMs / 1000 && !element.paused) {
+      } else if (nextOffsetMs !== undefined && Math.round(element.currentTime * 1000) >= nextOffsetMs && !element.paused) {
         element.pause()
       }
     }
@@ -92,7 +108,25 @@ export function ChapterPage() {
     }
   }
   useEffect(() => { setActiveSegmentId(null); setPausedFollow(false); lastSegment.current = null; lastPosition.current = 0; lastFollowSegmentId.current = null; window.scrollTo({ top: 0, behavior: 'auto' }) }, [chapter?.id])
-  useEffect(() => { if (!book || !selectedChapter || !routeState?.restoreProgress) return; const progress = readProgress(book.id); const segment = progress?.chapterId === selectedChapter.id ? selectedChapter.segments.find((item) => item.id === progress.segmentId) : undefined; if (!segment) return; lastSegment.current = segment; lastPosition.current = progress!.audioPositionMs; setActiveSegmentId(segment.id); requestAnimationFrame(() => { const target = document.getElementById(`segment-${segment.id}`); if (target) scrollToFollowPosition(target, 'auto') }) }, [book, selectedChapter, routeState?.restoreProgress])
+  useEffect(() => {
+    if (!book || !selectedChapter || !routeState?.restoreProgress) return
+    const progress = readBookProgress(book)
+    if (progress?.chapterId !== selectedChapter.id) return
+    const segment = selectedChapter.segments.find((item) => item.id === progress.segmentId)
+    if (!segment) return
+    lastSegment.current = segment
+    lastPosition.current = progress.audioPositionMs
+    setActiveSegmentId(segment.id)
+    if (audioRef.current && selectedChapter.audioOffsetMs !== undefined &&
+        progress.audioPositionMs > 0 && progress.audioPositionMs < (selectedChapter.audioDurationMs ?? 0)) {
+      audioRef.current.currentTime = (selectedChapter.audioOffsetMs + progress.audioPositionMs) / 1000
+    }
+    const frame = requestAnimationFrame(() => {
+      const target = document.getElementById(`segment-${segment.id}`)
+      if (target) scrollToFollowPosition(target, 'auto')
+    })
+    return () => cancelAnimationFrame(frame)
+  }, [audioRef, book, selectedChapter, routeState?.restoreProgress])
   useEffect(() => {
     if (!chapter || continuousSelection || !routeState?.autoPlay || !audio.playable.length) return
     const element = audio.audioRef.current
@@ -154,6 +188,7 @@ export function ChapterPage() {
   })
   const onMediaPause = useEffectEvent(() => audioRef.current?.pause())
   const mediaOffsetMs = wholeBookPlayback ? 0 : chapter?.audioOffsetMs ?? 0
+  const sectionDurationMs = !wholeBookPlayback && continuousSelection ? chapter?.audioDurationMs : undefined
   useEffect(() => {
     if (!mediaTitle || typeof navigator === 'undefined' || !('mediaSession' in navigator)) return
     const session = navigator.mediaSession
@@ -179,18 +214,20 @@ export function ChapterPage() {
     }
     setHandler('play', () => onMediaPlay())
     setHandler('pause', () => onMediaPause())
+    const start = mediaOffsetMs / 1000
+    const end = sectionDurationMs === undefined ? Infinity : start + sectionDurationMs / 1000
     setHandler('seekbackward', (details) => {
       const element = audioRef.current
-      if (element) element.currentTime = Math.max(0, element.currentTime - (details.seekOffset ?? 10))
+      if (element) element.currentTime = Math.max(start, element.currentTime - (details.seekOffset ?? 10))
     })
     setHandler('seekforward', (details) => {
       const element = audioRef.current
-      if (element) element.currentTime = Math.min(element.duration || Infinity, element.currentTime + (details.seekOffset ?? 10))
+      if (element) element.currentTime = Math.min(end, element.duration || Infinity, element.currentTime + (details.seekOffset ?? 10))
     })
     setHandler('seekto', (details) => {
       const element = audioRef.current
       if (!element || details.seekTime === undefined) return
-      const targetTime = mediaOffsetMs / 1000 + details.seekTime
+      const targetTime = Math.min(end, start + Math.max(0, details.seekTime))
       if (details.fastSeek && 'fastSeek' in element) element.fastSeek(targetTime)
       else element.currentTime = targetTime
     })
@@ -204,24 +241,26 @@ export function ChapterPage() {
       setHandler('seekto', null)
       if (session.metadata?.title === mediaTitle) session.metadata = null
     }
-  }, [audioRef, mediaAlbum, mediaChapterId, mediaOffsetMs, mediaTitle, wholeBookPlayback])
+  }, [audioRef, mediaAlbum, mediaChapterId, mediaOffsetMs, mediaTitle, sectionDurationMs, wholeBookPlayback])
   useEffect(() => {
     if (!chapter || wholeBookPlayback || typeof navigator === 'undefined' || !('mediaSession' in navigator)) return
     const session = navigator.mediaSession
     session.playbackState = audio.isPlaying ? 'playing' : 'paused'
-    const elementDuration = audio.audioRef.current?.duration ?? Number.NaN
+    const elementDuration = sectionDurationMs === undefined ? audioRef.current?.duration ?? Number.NaN : sectionDurationMs / 1000
     const duration = Number.isFinite(elementDuration) && elementDuration > 0 ? elementDuration : (chapter.audioDurationMs ?? 0) / 1000
     if (typeof session.setPositionState !== 'function' || !Number.isFinite(duration) || duration <= 0) return
     try {
       session.setPositionState({ duration, playbackRate, position: Math.min(duration, Math.max(0, audio.positionMs / 1000)) })
     } catch { /* position state is optional and can be rejected while metadata loads */ }
-  }, [chapter?.id, chapter?.audioDurationMs, audio.isPlaying, audio.positionMs, playbackRate, wholeBookPlayback])
+  }, [audioRef, chapter, sectionDurationMs, audio.isPlaying, audio.positionMs, playbackRate, wholeBookPlayback])
   useEffect(() => {
     // Auto-follow uses scrollIntoView, which also emits scroll events. Listening
     // to scroll itself therefore immediately cancelled following after the
     // first line. Wheel/touch movement represents an explicit user decision to
     // browse independently, while programmatic scrolling does not emit either.
-    const pauseFollow = () => setPausedFollow(true)
+    const pauseFollow = (event: Event) => {
+      if (!(event.target instanceof Element && event.target.closest('.sheet-layer'))) setPausedFollow(true)
+    }
     window.addEventListener('wheel', pauseFollow, { passive: true })
     window.addEventListener('touchmove', pauseFollow, { passive: true })
     return () => {
@@ -258,20 +297,22 @@ export function ChapterPage() {
   const returnToAudio = () => { if (!activeSegmentId) return; setPausedFollow(false); const target = document.getElementById(activeCharacterIndex >= 0 ? `character-${activeSegmentId}-${activeCharacterIndex}` : `segment-${activeSegmentId}`); if (target) scrollToFollowPosition(target) }
   const selectChapter = (nextChapterId: string) => { setDirectoryOpen(false); if (nextChapterId !== chapter.id) navigate(`/book/${routeBookId}/chapter/${nextChapterId}`) }
   return (
-    <main className="chapter-page">
+    <main className="chapter-page" data-paper={paper}>
       <header className="reader-header">
-        <button className="icon-button" onClick={() => navigate(`/book/${routeBookId}`)} aria-label="返回目录">‹</button>
-        <button className="chapter-title-button" onClick={() => setDirectoryOpen(true)} aria-label="打开章节目录">
-          <p className="eyebrow">{chapter.collection}</p>
-          <h1>{chapter.title}<span aria-hidden="true">⌄</span></h1>
-        </button>
+        <button className="icon-button" onClick={() => navigate(`/book/${routeBookId}`)} aria-label="返回目录"><Icon name="back" size={23} /></button>
+        <h1 aria-label={chapter.title}>
+          <button className="chapter-title-button" onClick={() => setDirectoryOpen(true)} aria-label="打开章节目录" aria-haspopup="dialog">
+            <span className="eyebrow">{chapter.collection || book.title}</span>
+            <span className="chapter-title"><span>{chapter.title}</span><Icon name="down" size={15} /></span>
+          </button>
+        </h1>
         <button className="type-button" onClick={() => setSettingsOpen(true)} aria-label="打开阅读设置">A<span>a</span></button>
       </header>
       <div className="reader-main">
         {!chapter.timelineValid && <p className="inline-notice">此篇时间轴有误，正文仍可阅读，但无法定位朗读。</p>}
         {audio.audioError && <p className="inline-notice">{audio.audioError}</p>}
         <ReaderText chapter={chapter} activeSegmentId={activeSegmentId} activeCharacterIndex={activeCharacterIndex} showPinyin={showPinyin} fontSize={fontSize} onPlay={audio.seekAndPlay} />
-        {pausedFollow && activeSegmentId && <button className="follow-button" onClick={returnToAudio}>回到朗读位置</button>}
+        {pausedFollow && activeSegmentId && audio.isPlaying && <button className="follow-button" onClick={returnToAudio}><Icon name="wave" size={16} />回到朗读位置</button>}
       </div>
       <AudioPlayer
         audioRef={audioRef}
@@ -291,9 +332,11 @@ export function ChapterPage() {
         onPause={audio.onPause}
         onEnded={handleEnded}
         onError={audio.onError}
+        onDirectory={() => setDirectoryOpen(true)}
+        onSpeed={() => setSpeedOpen(true)}
       />
       <ChapterDirectory open={directoryOpen} chapters={book.chapters} currentChapterId={chapter.id} onClose={() => setDirectoryOpen(false)} onSelect={selectChapter} />
-      <ReaderSettings open={settingsOpen} onClose={() => setSettingsOpen(false)} />
+      <ReaderSettings open={settingsOpen || speedOpen} speedOnly={speedOpen} onClose={() => { setSettingsOpen(false); setSpeedOpen(false) }} />
     </main>
   )
 }

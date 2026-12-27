@@ -1,4 +1,4 @@
-import { act, cleanup, fireEvent, render, screen } from '@testing-library/react'
+import { act, cleanup, fireEvent, render, screen, waitFor } from '@testing-library/react'
 import { MemoryRouter, Route, Routes, useLocation } from 'react-router-dom'
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 import { getReaderBook } from '../src/content/contentProvider'
@@ -29,19 +29,23 @@ function CurrentPath() {
   return <output aria-label="当前路由">{useLocation().pathname}</output>
 }
 
-async function renderBook(autoNextChapter: boolean) {
+async function renderBook(autoNextChapter: boolean, currentBook = book, start = 0) {
   useSettingsStore.setState({ autoNextChapter, autoFollow: false })
+  vi.mocked(getReaderBook).mockResolvedValue(currentBook)
+  const selected = currentBook.chapters[start]
   const view = render(
-    <MemoryRouter initialEntries={['/book/daodejing-v01/chapter/1']}>
+    <MemoryRouter initialEntries={[`/book/${currentBook.id}/chapter/${selected.id}`]}>
       <CurrentPath />
       <Routes>
         <Route path="/book/:bookId/chapter/:chapterId" element={<ChapterPage />} />
       </Routes>
     </MemoryRouter>,
   )
-  await screen.findByRole('heading', { name: '第1章' })
+  await screen.findByRole('heading', { name: selected.title })
+  // Wait for the initial route's pause/seek effect before spying on playback.
+  await waitFor(() => expect(HTMLMediaElement.prototype.pause).toHaveBeenCalled())
   const audio = view.container.querySelector('audio')!
-  let position = 0
+  let position = audio.currentTime
   let paused = false
   vi.spyOn(audio, 'paused', 'get').mockImplementation(() => paused)
   vi.spyOn(audio, 'currentTime', 'get').mockImplementation(() => position)
@@ -55,13 +59,13 @@ async function renderBook(autoNextChapter: boolean) {
 }
 
 beforeEach(() => {
-  vi.mocked(getReaderBook).mockResolvedValue(book)
   vi.spyOn(window, 'scrollTo').mockImplementation(() => {})
   vi.spyOn(HTMLMediaElement.prototype, 'pause').mockImplementation(() => {})
 })
 
 afterEach(() => {
   cleanup()
+  vi.useRealTimers()
   if (originalMediaSession) Object.defineProperty(navigator, 'mediaSession', originalMediaSession)
   else Reflect.deleteProperty(navigator, 'mediaSession')
   useSettingsStore.setState(useSettingsStore.getInitialState())
@@ -69,7 +73,63 @@ afterEach(() => {
   vi.restoreAllMocks()
 })
 
-describe('continuous Dao De Jing playback', () => {
+describe('continuous book playback', () => {
+  const classic: ReaderBook = {
+    id: 'qianziwen-v01', title: '千字文', sources: [],
+    chapters: ['天地玄黄', '海咸河淡', '盖此身发'].map((title, index) => ({
+      ...book.chapters[index], title, audioUrl: '/books/qianziwen-v01/audio/chapter-001.mp3',
+      segments: [{ ...book.chapters[index].segments[0], text: title, translation: '解释' + title }],
+    })),
+  }
+
+  it('opens just the selected section and advances its text and explanation without a new source', async () => {
+    const { audio, advanceTo, seek, load, pause } = await renderBook(true, classic, 1)
+    expect(audio.currentTime).toBe(10)
+    expect(document.querySelectorAll('.reader-segment')).toHaveLength(1)
+    fireEvent.click(screen.getByRole('button', { name: '白话' }))
+    expect(screen.getByText('解释海咸河淡')).toBeInTheDocument()
+    advanceTo(20.4)
+    fireEvent.timeUpdate(audio)
+    await screen.findByRole('heading', { name: '盖此身发' })
+    expect(screen.queryByText('解释海咸河淡')).not.toBeInTheDocument()
+    fireEvent.click(screen.getByRole('button', { name: '白话' }))
+    expect(screen.getByText('解释盖此身发')).toBeInTheDocument()
+    expect(seek).not.toHaveBeenCalled()
+    expect(load).not.toHaveBeenCalled()
+    expect(pause).not.toHaveBeenCalled()
+  })
+
+  it('stops at the end of a single section between browser time updates', async () => {
+    const { audio, pause, advanceTo } = await renderBook(false, classic, 1)
+    vi.useFakeTimers()
+    advanceTo(19.8)
+    fireEvent.timeUpdate(audio)
+    expect(pause).not.toHaveBeenCalled()
+    advanceTo(20)
+    act(() => vi.advanceTimersByTime(201))
+    expect(pause).toHaveBeenCalledOnce()
+  })
+
+  it('keeps the selected section when Safari reports a fractional millisecond before its start', async () => {
+    const { audio, advanceTo } = await renderBook(true, classic, 1)
+    advanceTo(9.9999999)
+    fireEvent.timeUpdate(audio)
+    expect(screen.getByRole('heading', { name: '海咸河淡' })).toBeInTheDocument()
+    advanceTo(9.999)
+    fireEvent.timeUpdate(audio)
+    expect(screen.getByRole('heading', { name: '天地玄黄' })).toBeInTheDocument()
+  })
+
+  it('replays the last section from its own start after the shared recording ends', async () => {
+    const { audio, advanceTo, pause, seek } = await renderBook(false, classic, 2)
+    advanceTo(30)
+    vi.spyOn(audio, 'ended', 'get').mockReturnValue(true)
+    pause()
+    fireEvent.ended(audio)
+    await act(async () => { fireEvent.click(screen.getByRole('button', { name: '播放朗读' })) })
+    expect(seek).toHaveBeenCalledExactlyOnceWith(20)
+  })
+
   it('updates the chapter only after its boundary, leaving the playing audio untouched', async () => {
     const { container, audio, play, pause, load, seek, advanceTo } = await renderBook(true)
     advanceTo(9.99)

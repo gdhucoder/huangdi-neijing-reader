@@ -21,8 +21,20 @@ pnpm build
 
 支持 `format: ancient-medical-publication-bundle` 和 `format_version: 1.0`。加载顺序为 `manifest.json → book.json → chapters/*.json → audio/*.mp3`。UI 先通过 `bundleLoader` 获取原始 JSON，再由 `bundleAdapter` 转成 Reader Domain Model，界面组件不会直接依赖原始 Bundle 字段。
 
-当前正式书库包含 AncientMedicalTTS 导出的《黄帝内经精选》6 篇、《道德经》81 章和《庄子内篇》6 篇 Bundle（从《逍遥游》到《应帝王》）。阅读进度按书籍分别保存，书籍内的章节目录和自动播放下一章也彼此隔离。
+当前正式书库包含《黄帝内经精选》6 篇、《道德经》81 章、《庄子内篇》6 篇和《千字文》16 段。阅读进度按书籍分别保存。《千字文》每段独立成页，以首句为标题，原文下方可展开白话解释。
+
+《道德经》和《千字文》使用整本录音。每章的 `audio.offset_ms` 标记在录音中的起点，章内段落和逐字时间仍相对本章和本段计时。开启“自动播放下一章”后，录音连续播放，阅读页随进度换章。
 
 ## PWA 与部署
 
 应用使用 `vite-plugin-pwa` 缓存 App Shell 和 Book/Chapter JSON；MP3 不会被全量预缓存，按需使用浏览器原生 `HTMLAudioElement` 加载。部署为任意静态站点即可。若阅读器与音频 CDN 跨域，CDN 必须为音频与 JSON 配置正确的 CORS 响应头。
+
+## 手机阅读字体
+
+书架题字与封签使用 [Ma Shan Zheng](https://github.com/google/fonts/tree/main/ofl/mashanzheng)，篇名和原文使用 [Noto Serif SC](https://github.com/google/fonts/tree/main/ofl/notoserifsc)。随站提供的 WOFF2 文件只收录当前书库所用的字形。字体许可证见 `public/fonts/`，日常编译不依赖 Python，也不会向第三方字体服务器请求资源。
+
+增加书籍或调整书名后，可用上述两个目录中的原始字体重新生成字形子集。
+
+```sh
+uv run --with 'fonttools[woff]' scripts/subset-reader-fonts.py 'NotoSerifSC[wght].ttf' MaShanZheng-Regular.ttf
+```

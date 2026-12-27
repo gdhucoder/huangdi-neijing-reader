@@ -1,8 +1,11 @@
 import { useEffect, useState } from 'react'
 import { Link, useParams } from 'react-router-dom'
+import { BookCover } from '../components/BookCover'
+import { Icon } from '../components/Icon'
 import { getReaderBook } from '../content/contentProvider'
-import { readProgress } from '../stores/readerStore'
+import { readBookProgress } from '../stores/readerStore'
 import type { ReaderBook, ReadingProgress } from '../types/reader'
+import { formatTime } from '../utils/time'
 import { ErrorScreen, LoadingScreen } from './HomePage'
 
 export function BookPage() {
@@ -12,24 +15,61 @@ export function BookPage() {
   const [error, setError] = useState<string | null>(null)
   useEffect(() => {
     if (!bookId) return
-    getReaderBook(bookId).then((loadedBook) => { setBook(loadedBook); setProgress(readProgress(loadedBook.id)) }).catch((reason: unknown) => {
+    window.scrollTo(0, 0)
+    getReaderBook(bookId).then((loadedBook) => { setBook(loadedBook); setProgress(readBookProgress(loadedBook)) }).catch((reason: unknown) => {
       console.error(reason)
       setError(reason instanceof Error ? reason.message : '内容包无法加载。')
     })
   }, [bookId])
   useEffect(() => {
-    const update = () => { if (book) setProgress(readProgress(book.id)) }
+    const update = () => { if (book) setProgress(readBookProgress(book)) }
     window.addEventListener('focus', update)
     return () => window.removeEventListener('focus', update)
   }, [book])
   if (error) return <ErrorScreen message={error} />
   if (!book) return <LoadingScreen />
-  const currentChapter = book.chapters.find((chapter) => chapter.id === progress?.chapterId)
-  const currentSegment = currentChapter?.segments.find((segment) => segment.id === progress?.segmentId)
+  const current = book.chapters.find(chapter => chapter.id === progress?.chapterId)
+  const lastText = current?.segments.find(segment => segment.id === progress?.segmentId)?.text
+  const start = current ?? book.chapters[0]
+  const chapterPath = (id: string) => `/book/${bookId}/chapter/${id}`
   return <main className="book-page page-shell">
-    <Link to="/" className="back-link">‹ 返回书库</Link>
-    <header className="book-page-header"><p className="eyebrow">{book.subtitle ?? '古籍篇章'}</p><h1>{book.title}</h1>{book.description && <p className="intro">{book.description}</p>}</header>
-    {currentChapter && currentSegment && <section className="continue-reading"><p className="section-label">继续阅读</p><h2>{currentChapter.title}</h2><p>“{currentSegment.text.slice(0, 18)}{currentSegment.text.length > 18 ? '…' : ''}”</p><Link to={`/book/${bookId}/chapter/${currentChapter.id}`} state={{ restoreProgress: true }} className="continue-link">继续阅读</Link></section>}
-    <section className="chapter-index"><div className="section-title"><p className="section-label">篇章目录</p><Link to={`/book/${bookId}/about`}>内容说明</Link></div><ol>{book.chapters.map((chapter, index) => <li key={chapter.id}><Link to={`/book/${bookId}/chapter/${chapter.id}`}><span className="chapter-number">{String(index + 1).padStart(2, '0')}</span><span><strong>{chapter.title}</strong>{chapter.subtitle && <small>{chapter.subtitle}</small>}</span><b aria-hidden="true">›</b></Link></li>)}</ol></section>
+    <nav className="book-links">
+      <Link className="back-link" to="/"><Icon name="back" size={18} />返回书库</Link>
+      <Link to={`/book/${bookId}/about`}>内容说明</Link>
+    </nav>
+    <header className="book-page-header landscape">
+      <BookCover title={book.title} volume={bookId} />
+      <div>
+        <h1>{book.title}</h1>
+        <p>{book.subtitle}</p>
+        {start && <Link to={chapterPath(start.id)} state={{ restoreProgress: Boolean(current) }} className="continue-link">
+          <Icon name="book" size={17} />{current ? '继续阅读' : '开始阅读'}
+        </Link>}
+      </div>
+    </header>
+    <section className="chapter-index" aria-labelledby="contents">
+      <div className="section-title">
+        <h2 id="contents">篇章目录</h2>
+        <span className="duration-label"><Icon name="audio" size={15} />朗读时长</span>
+      </div>
+      <ol>
+        {book.chapters.map((chapter, index) => {
+          const lastRead = chapter === current
+          return <li key={chapter.id}>
+            <Link to={chapterPath(chapter.id)} className={lastRead ? 'last-read' : undefined}>
+              <span className="chapter-number">{String(index + 1).padStart(2, '0')}</span>
+              <span className="chapter-name">
+                <strong>{chapter.title}</strong>
+                {lastRead && <span className="resume-mark">上次阅读</span>}
+                {chapter.subtitle && <small>{chapter.subtitle}</small>}
+                {lastRead && lastText && <small className="last-excerpt">{lastText.slice(0, 18)}{lastText.length > 18 ? '…' : ''}</small>}
+              </span>
+              {chapter.audioDurationMs && <span className="duration">{formatTime(chapter.audioDurationMs)}</span>}
+              <Icon name="forward" size={15} />
+            </Link>
+          </li>
+        })}
+      </ol>
+    </section>
   </main>
 }

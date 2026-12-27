@@ -29,6 +29,7 @@ export function useChapterAudio(
   const selectionKey = continuous?.selectionKey
   const audioOffsetMs = chapter.audioOffsetMs ?? 0
   const nextOffsetMs = continuous?.nextOffsetMs
+  const stopAtMs = continuous?.autoAdvance ? undefined : nextOffsetMs
   const relativePosition = useCallback(
     (position: number) => Math.max(0, Math.min(position, nextOffsetMs ?? Infinity) - audioOffsetMs),
     [audioOffsetMs, nextOffsetMs],
@@ -36,6 +37,22 @@ export function useChapterAudio(
   const positionMs = relativePosition(trackPositionMs)
 
   useEffect(() => { if (audioRef.current) audioRef.current.playbackRate = playbackRate }, [playbackRate])
+
+  // In single-section mode the next timeupdate can arrive after the next
+  // phrase has started. Use the media clock to stop between those events.
+  useEffect(() => {
+    const audio = audioRef.current
+    if (!audio || !isPlaying || stopAtMs === undefined || stopAtMs - trackPositionMs > 1000) return
+    let timer: number
+    const checkEnd = () => {
+      if (audio.paused || audio.seeking) return
+      const remaining = stopAtMs - audio.currentTime * 1000
+      if (remaining <= 0) audio.pause()
+      else timer = window.setTimeout(checkEnd, Math.max(4, remaining / audio.playbackRate))
+    }
+    checkEnd()
+    return () => window.clearTimeout(timer)
+  }, [isPlaying, stopAtMs, trackPositionMs, playbackRate])
 
   useEffect(() => {
     const audio = audioRef.current
@@ -104,8 +121,8 @@ export function useChapterAudio(
     if (!audio || !chapter.audioUrl || !playable.length) return false
     if (audio.paused) {
       if (continuous?.autoAdvance) return playElement(audio)
-      if (audio.currentTime <= audioOffsetMs / 1000 ||
-          (nextOffsetMs !== undefined && audio.currentTime >= nextOffsetMs / 1000)) {
+      const currentMs = Math.round(audio.currentTime * 1000)
+      if (audio.ended || currentMs <= audioOffsetMs || (nextOffsetMs !== undefined && currentMs >= nextOffsetMs)) {
         return seekAndPlay(playable[0])
       }
       return playElement(audio)

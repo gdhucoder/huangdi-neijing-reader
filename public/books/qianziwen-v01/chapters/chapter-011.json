@@ -1,0 +1,637 @@
+{
+  "id": "01a2b551-5c87-7424-b3cc-7bbfe43888f2",
+  "order": 11,
+  "title": "九州禹迹，百郡秦并",
+  "collection": "千字文 · 第11段",
+  "subtitle": null,
+  "audio": {
+    "src": "audio/chapter-001.mp3",
+    "duration_ms": 14948,
+    "format": "mp3",
+    "offset_ms": 221537
+  },
+  "segments": [
+    {
+      "id": "01a2b551-5c87-7424-b3cc-7bbfe43888f2",
+      "order": 1,
+      "text": "九州禹迹，百郡秦并。岳宗泰岱，禅主云亭。雁门紫塞，鸡田赤城。昆池碣石，巨野洞庭。旷远绵邈，岩岫杳冥。",
+      "translation": "相传大禹治水，足迹遍及九州。后来秦统一天下，把各地划为郡县。五岳之中以泰山为尊，古代帝王举行封禅大典时，曾在云云山、亭亭山祭地。从雁门关、长城，到鸡田、赤城，从昆明池、碣石山，到巨野泽、洞庭湖，山河绵延，望不到尽头。远处的山峰和深谷隐在一片朦胧之中。",
+      "speak_enabled": true,
+      "start_ms": 0,
+      "end_ms": 14948,
+      "duration_ms": 14948,
+      "pronunciation": {
+        "tokens": [
+          {
+            "text": "九",
+            "reference_pinyin": "jiu3",
+            "confirmed_pinyin": "jiu3",
+            "forced": true
+          },
+          {
+            "text": "州",
+            "reference_pinyin": "zhou1",
+            "confirmed_pinyin": "zhou1",
+            "forced": true
+          },
+          {
+            "text": "禹",
+            "reference_pinyin": "yu3",
+            "confirmed_pinyin": "yu3",
+            "forced": true
+          },
+          {
+            "text": "迹",
+            "reference_pinyin": "ji4",
+            "confirmed_pinyin": "ji4",
+            "forced": true
+          },
+          {
+            "text": "，",
+            "reference_pinyin": null,
+            "confirmed_pinyin": null,
+            "forced": false
+          },
+          {
+            "text": "百",
+            "reference_pinyin": "bai3",
+            "confirmed_pinyin": "bai3",
+            "forced": true
+          },
+          {
+            "text": "郡",
+            "reference_pinyin": "jun4",
+            "confirmed_pinyin": "jun4",
+            "forced": true
+          },
+          {
+            "text": "秦",
+            "reference_pinyin": "qin2",
+            "confirmed_pinyin": "qin2",
+            "forced": true
+          },
+          {
+            "text": "并",
+            "reference_pinyin": "bing4",
+            "confirmed_pinyin": "bing4",
+            "forced": true
+          },
+          {
+            "text": "。",
+            "reference_pinyin": null,
+            "confirmed_pinyin": null,
+            "forced": false
+          },
+          {
+            "text": "岳",
+            "reference_pinyin": "yue4",
+            "confirmed_pinyin": "yue4",
+            "forced": true
+          },
+          {
+            "text": "宗",
+            "reference_pinyin": "zong1",
+            "confirmed_pinyin": "zong1",
+            "forced": true
+          },
+          {
+            "text": "泰",
+            "reference_pinyin": "tai4",
+            "confirmed_pinyin": "tai4",
+            "forced": true
+          },
+          {
+            "text": "岱",
+            "reference_pinyin": "dai4",
+            "confirmed_pinyin": "dai4",
+            "forced": true
+          },
+          {
+            "text": "，",
+            "reference_pinyin": null,
+            "confirmed_pinyin": null,
+            "forced": false
+          },
+          {
+            "text": "禅",
+            "reference_pinyin": "shan4",
+            "confirmed_pinyin": "shan4",
+            "forced": true
+          },
+          {
+            "text": "主",
+            "reference_pinyin": "zhu3",
+            "confirmed_pinyin": "zhu3",
+            "forced": true
+          },
+          {
+            "text": "云",
+            "reference_pinyin": "yun2",
+            "confirmed_pinyin": "yun2",
+            "forced": true
+          },
+          {
+            "text": "亭",
+            "reference_pinyin": "ting2",
+            "confirmed_pinyin": "ting2",
+            "forced": true
+          },
+          {
+            "text": "。",
+            "reference_pinyin": null,
+            "confirmed_pinyin": null,
+            "forced": false
+          },
+          {
+            "text": "雁",
+            "reference_pinyin": "yan4",
+            "confirmed_pinyin": "yan4",
+            "forced": true
+          },
+          {
+            "text": "门",
+            "reference_pinyin": "men2",
+            "confirmed_pinyin": "men2",
+            "forced": true
+          },
+          {
+            "text": "紫",
+            "reference_pinyin": "zi3",
+            "confirmed_pinyin": "zi3",
+            "forced": true
+          },
+          {
+            "text": "塞",
+            "reference_pinyin": "sai4",
+            "confirmed_pinyin": "sai4",
+            "forced": true
+          },
+          {
+            "text": "，",
+            "reference_pinyin": null,
+            "confirmed_pinyin": null,
+            "forced": false
+          },
+          {
+            "text": "鸡",
+            "reference_pinyin": "ji1",
+            "confirmed_pinyin": "ji1",
+            "forced": true
+          },
+          {
+            "text": "田",
+            "reference_pinyin": "tian2",
+            "confirmed_pinyin": "tian2",
+            "forced": true
+          },
+          {
+            "text": "赤",
+            "reference_pinyin": "chi4",
+            "confirmed_pinyin": "chi4",
+            "forced": true
+          },
+          {
+            "text": "城",
+            "reference_pinyin": "cheng2",
+            "confirmed_pinyin": "cheng2",
+            "forced": true
+          },
+          {
+            "text": "。",
+            "reference_pinyin": null,
+            "confirmed_pinyin": null,
+            "forced": false
+          },
+          {
+            "text": "昆",
+            "reference_pinyin": "kun1",
+            "confirmed_pinyin": "kun1",
+            "forced": true
+          },
+          {
+            "text": "池",
+            "reference_pinyin": "chi2",
+            "confirmed_pinyin": "chi2",
+            "forced": true
+          },
+          {
+            "text": "碣",
+            "reference_pinyin": "jie2",
+            "confirmed_pinyin": "jie2",
+            "forced": true
+          },
+          {
+            "text": "石",
+            "reference_pinyin": "shi2",
+            "confirmed_pinyin": "shi2",
+            "forced": true
+          },
+          {
+            "text": "，",
+            "reference_pinyin": null,
+            "confirmed_pinyin": null,
+            "forced": false
+          },
+          {
+            "text": "巨",
+            "reference_pinyin": "ju4",
+            "confirmed_pinyin": "ju4",
+            "forced": true
+          },
+          {
+            "text": "野",
+            "reference_pinyin": "ye3",
+            "confirmed_pinyin": "ye3",
+            "forced": true
+          },
+          {
+            "text": "洞",
+            "reference_pinyin": "dong4",
+            "confirmed_pinyin": "dong4",
+            "forced": true
+          },
+          {
+            "text": "庭",
+            "reference_pinyin": "ting2",
+            "confirmed_pinyin": "ting2",
+            "forced": true
+          },
+          {
+            "text": "。",
+            "reference_pinyin": null,
+            "confirmed_pinyin": null,
+            "forced": false
+          },
+          {
+            "text": "旷",
+            "reference_pinyin": "kuang4",
+            "confirmed_pinyin": "kuang4",
+            "forced": true
+          },
+          {
+            "text": "远",
+            "reference_pinyin": "yuan3",
+            "confirmed_pinyin": "yuan3",
+            "forced": true
+          },
+          {
+            "text": "绵",
+            "reference_pinyin": "mian2",
+            "confirmed_pinyin": "mian2",
+            "forced": true
+          },
+          {
+            "text": "邈",
+            "reference_pinyin": "miao3",
+            "confirmed_pinyin": "miao3",
+            "forced": true
+          },
+          {
+            "text": "，",
+            "reference_pinyin": null,
+            "confirmed_pinyin": null,
+            "forced": false
+          },
+          {
+            "text": "岩",
+            "reference_pinyin": "yan2",
+            "confirmed_pinyin": "yan2",
+            "forced": true
+          },
+          {
+            "text": "岫",
+            "reference_pinyin": "xiu4",
+            "confirmed_pinyin": "xiu4",
+            "forced": true
+          },
+          {
+            "text": "杳",
+            "reference_pinyin": "yao3",
+            "confirmed_pinyin": "yao3",
+            "forced": true
+          },
+          {
+            "text": "冥",
+            "reference_pinyin": "ming2",
+            "confirmed_pinyin": "ming2",
+            "forced": true
+          },
+          {
+            "text": "。",
+            "reference_pinyin": null,
+            "confirmed_pinyin": null,
+            "forced": false
+          }
+        ],
+        "tts_actual": [
+          {
+            "text": "九",
+            "pinyin": "jiu3",
+            "begin_ms": 34,
+            "end_ms": 348
+          },
+          {
+            "text": "州",
+            "pinyin": "zhou1",
+            "begin_ms": 348,
+            "end_ms": 545
+          },
+          {
+            "text": "禹",
+            "pinyin": "yv3",
+            "begin_ms": 545,
+            "end_ms": 731
+          },
+          {
+            "text": "迹",
+            "pinyin": "ji4",
+            "begin_ms": 731,
+            "end_ms": 1114
+          },
+          {
+            "text": "，",
+            "pinyin": "PPP",
+            "begin_ms": 1114,
+            "end_ms": 1311
+          },
+          {
+            "text": "百",
+            "pinyin": "bai3",
+            "begin_ms": 1311,
+            "end_ms": 1648
+          },
+          {
+            "text": "郡",
+            "pinyin": "jvn4",
+            "begin_ms": 1648,
+            "end_ms": 1834
+          },
+          {
+            "text": "秦",
+            "pinyin": "qin2",
+            "begin_ms": 1834,
+            "end_ms": 2136
+          },
+          {
+            "text": "并",
+            "pinyin": "bing4",
+            "begin_ms": 2136,
+            "end_ms": 2368
+          },
+          {
+            "text": "。",
+            "pinyin": "PPP",
+            "begin_ms": 2368,
+            "end_ms": 2507
+          },
+          {
+            "text": "岳",
+            "pinyin": "yve4",
+            "begin_ms": 3030,
+            "end_ms": 3320
+          },
+          {
+            "text": "宗",
+            "pinyin": "zong1",
+            "begin_ms": 3320,
+            "end_ms": 3506
+          },
+          {
+            "text": "泰",
+            "pinyin": "tai4",
+            "begin_ms": 3506,
+            "end_ms": 3785
+          },
+          {
+            "text": "岱",
+            "pinyin": "dai4",
+            "begin_ms": 3785,
+            "end_ms": 4098
+          },
+          {
+            "text": "，",
+            "pinyin": "PPP",
+            "begin_ms": 4098,
+            "end_ms": 4295
+          },
+          {
+            "text": "禅",
+            "pinyin": "shan4",
+            "begin_ms": 4295,
+            "end_ms": 4644
+          },
+          {
+            "text": "主",
+            "pinyin": "zhu3",
+            "begin_ms": 4644,
+            "end_ms": 4911
+          },
+          {
+            "text": "云",
+            "pinyin": "yvn2",
+            "begin_ms": 4911,
+            "end_ms": 5143
+          },
+          {
+            "text": "亭",
+            "pinyin": "ting2",
+            "begin_ms": 5143,
+            "end_ms": 5514
+          },
+          {
+            "text": "。",
+            "pinyin": "PPP",
+            "begin_ms": 5514,
+            "end_ms": 5561
+          },
+          {
+            "text": "雁",
+            "pinyin": "yan4",
+            "begin_ms": 5992,
+            "end_ms": 6271
+          },
+          {
+            "text": "门",
+            "pinyin": "men2",
+            "begin_ms": 6271,
+            "end_ms": 6480
+          },
+          {
+            "text": "紫",
+            "pinyin": "zi3",
+            "begin_ms": 6480,
+            "end_ms": 6735
+          },
+          {
+            "text": "塞",
+            "pinyin": "sai4",
+            "begin_ms": 6735,
+            "end_ms": 7141
+          },
+          {
+            "text": "，",
+            "pinyin": "PPP",
+            "begin_ms": 7141,
+            "end_ms": 7339
+          },
+          {
+            "text": "鸡",
+            "pinyin": "ji1",
+            "begin_ms": 7339,
+            "end_ms": 7606
+          },
+          {
+            "text": "田",
+            "pinyin": "tian2",
+            "begin_ms": 7606,
+            "end_ms": 7861
+          },
+          {
+            "text": "赤",
+            "pinyin": "chi4",
+            "begin_ms": 7861,
+            "end_ms": 8105
+          },
+          {
+            "text": "城",
+            "pinyin": "cheng2",
+            "begin_ms": 8105,
+            "end_ms": 8453
+          },
+          {
+            "text": "。",
+            "pinyin": "PPP",
+            "begin_ms": 8453,
+            "end_ms": 8488
+          },
+          {
+            "text": "昆",
+            "pinyin": "kun1",
+            "begin_ms": 8869,
+            "end_ms": 9125
+          },
+          {
+            "text": "池",
+            "pinyin": "chi2",
+            "begin_ms": 9125,
+            "end_ms": 9380
+          },
+          {
+            "text": "碣",
+            "pinyin": "jie2",
+            "begin_ms": 9380,
+            "end_ms": 9624
+          },
+          {
+            "text": "石",
+            "pinyin": "shi2",
+            "begin_ms": 9624,
+            "end_ms": 9995
+          },
+          {
+            "text": "，",
+            "pinyin": "PPP",
+            "begin_ms": 9995,
+            "end_ms": 10181
+          },
+          {
+            "text": "巨",
+            "pinyin": "jv4",
+            "begin_ms": 10181,
+            "end_ms": 10460
+          },
+          {
+            "text": "野",
+            "pinyin": "ye3",
+            "begin_ms": 10460,
+            "end_ms": 10646
+          },
+          {
+            "text": "洞",
+            "pinyin": "dong4",
+            "begin_ms": 10646,
+            "end_ms": 10866
+          },
+          {
+            "text": "庭",
+            "pinyin": "ting2",
+            "begin_ms": 10866,
+            "end_ms": 11249
+          },
+          {
+            "text": "。",
+            "pinyin": "PPP",
+            "begin_ms": 11249,
+            "end_ms": 11296
+          },
+          {
+            "text": "旷",
+            "pinyin": "kuang4",
+            "begin_ms": 11688,
+            "end_ms": 12048
+          },
+          {
+            "text": "远",
+            "pinyin": "yvan3",
+            "begin_ms": 12048,
+            "end_ms": 12257
+          },
+          {
+            "text": "绵",
+            "pinyin": "mian2",
+            "begin_ms": 12257,
+            "end_ms": 12466
+          },
+          {
+            "text": "邈",
+            "pinyin": "miao3",
+            "begin_ms": 12466,
+            "end_ms": 12791
+          },
+          {
+            "text": "，",
+            "pinyin": "PPP",
+            "begin_ms": 12791,
+            "end_ms": 12988
+          },
+          {
+            "text": "岩",
+            "pinyin": "yan2",
+            "begin_ms": 12988,
+            "end_ms": 13348
+          },
+          {
+            "text": "岫",
+            "pinyin": "xiu4",
+            "begin_ms": 13348,
+            "end_ms": 13627
+          },
+          {
+            "text": "杳",
+            "pinyin": "yao3",
+            "begin_ms": 13627,
+            "end_ms": 13917
+          },
+          {
+            "text": "冥",
+            "pinyin": "ming2",
+            "begin_ms": 13917,
+            "end_ms": 14219
+          },
+          {
+            "text": "。",
+            "pinyin": "PPP",
+            "begin_ms": 14219,
+            "end_ms": 14289
+          },
+          {
+            "text": "",
+            "pinyin": "SIL",
+            "begin_ms": 14289,
+            "end_ms": 14948
+          }
+        ]
+      }
+    }
+  ]
+}
