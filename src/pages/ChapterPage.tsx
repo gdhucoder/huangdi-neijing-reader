@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useRef, useState } from 'react'
+import { useCallback, useEffect, useEffectEvent, useRef, useState } from 'react'
 import { useLocation, useNavigate, useParams } from 'react-router-dom'
 import { AudioPlayer } from '../audio/AudioPlayer'
 import { findActiveCharacterIndex } from '../audio/timeline'
@@ -26,6 +26,7 @@ export function ChapterPage() {
   useEffect(() => { setBook(null); setError(null); getReaderBook(routeBookId).then(setBook).catch((reason: unknown) => { console.error(reason); setError(reason instanceof Error ? reason.message : '内容包无法加载。') }) }, [routeBookId])
   const selectedChapter = book?.chapters.find((candidate) => candidate.id === chapterId)
   const continuousSelection = routeBookId === 'daodejing-v01' && selectedChapter?.audioOffsetMs !== undefined && selectedChapter.audioUrl ? selectedChapter : undefined
+  const wholeBookPlayback = Boolean(continuousSelection && autoNextChapter)
   const chapter = continuousSelection && listeningChapter?.selectionKey === location.key ? listeningChapter.chapter : selectedChapter
   const routeState = location.state as { restoreProgress?: boolean; autoPlay?: boolean } | null
   const chapterIndex = book && chapter ? book.chapters.findIndex((candidate) => candidate.id === chapter.id) : -1
@@ -38,23 +39,28 @@ export function ChapterPage() {
     selectedChapter: continuousSelection,
     selectionKey: location.key,
     nextOffsetMs,
+    autoAdvance: wholeBookPlayback,
   } : undefined)
   const activeSegment = chapter?.segments.find((segment) => segment.id === activeSegmentId)
   const activeCharacterIndex = activeSegment ? findActiveCharacterIndex(activeSegment.pronunciationTimings, audio.positionMs - (activeSegment.startMs ?? 0)) : -1
   const { audioRef, onTimeUpdate: reportPosition } = audio
 
+  const findContinuousChapter = useCallback((position: number) => {
+    if (!continuousSelection || !book) return undefined
+    return book.chapters.findLast((candidate) =>
+      candidate.audioUrl === continuousSelection.audioUrl &&
+      candidate.audioOffsetMs !== undefined && position >= candidate.audioOffsetMs / 1000)
+  }, [book, continuousSelection])
+
   const handleTimeUpdate = useCallback(() => {
-    if (continuousSelection && chapter && book) {
+    if (continuousSelection && chapter) {
       const element = audioRef.current
       if (!element) return
-      if (autoNextChapter) {
+      if (wholeBookPlayback) {
         // Let the media element play independently in the background. Once
         // visible, update only the reading view from the track's actual time.
         if (document.visibilityState !== 'visible') return
-        const position = element.currentTime
-        const currentChapter = book.chapters.findLast((candidate) =>
-          candidate.audioUrl === continuousSelection.audioUrl &&
-          candidate.audioOffsetMs !== undefined && position >= candidate.audioOffsetMs / 1000)
+        const currentChapter = findContinuousChapter(element.currentTime)
         if (currentChapter && currentChapter !== chapter) {
           setListeningChapter({ selectionKey: location.key, chapter: currentChapter })
         }
@@ -63,10 +69,11 @@ export function ChapterPage() {
       }
     }
     reportPosition()
-  }, [audioRef, autoNextChapter, book, chapter, continuousSelection, location.key, nextOffsetMs, reportPosition])
+  }, [audioRef, chapter, continuousSelection, findContinuousChapter, location.key, nextOffsetMs, reportPosition, wholeBookPlayback])
 
-  const changeChapter = (direction: -1 | 1) => {
-    const target = direction < 0 ? previousChapter : nextChapter
+  const changeChapter = (direction: -1 | 1, fromChapter = chapter) => {
+    const fromIndex = book?.chapters.findIndex((candidate) => candidate.id === fromChapter?.id) ?? -1
+    const target = fromIndex >= 0 ? book?.chapters[fromIndex + direction] : undefined
     if (!target) return
     // Try to start the new source immediately from the button/media-session
     // event. The route effect below remains as a fallback for slower loads.
@@ -133,33 +140,57 @@ export function ChapterPage() {
     document.addEventListener('visibilitychange', syncOnReturn)
     return () => document.removeEventListener('visibilitychange', syncOnReturn)
   }, [continuousSelection, handleTimeUpdate])
+
+  const changeMediaChapter = useEffectEvent((direction: -1 | 1) => {
+    const element = audioRef.current
+    const playedChapter = wholeBookPlayback && element ? findContinuousChapter(element.currentTime) : undefined
+    changeChapter(direction, playedChapter ?? chapter)
+  })
+  const mediaTitle = wholeBookPlayback ? book?.title : chapter?.title
+  const mediaAlbum = wholeBookPlayback ? book?.title : chapter?.collection ?? book?.title
+  const mediaChapterId = wholeBookPlayback ? undefined : chapter?.id
+  const onMediaPlay = useEffectEvent(() => {
+    if (audioRef.current?.paused) void audio.toggle()
+  })
+  const onMediaPause = useEffectEvent(() => audioRef.current?.pause())
+  const mediaOffsetMs = wholeBookPlayback ? 0 : chapter?.audioOffsetMs ?? 0
   useEffect(() => {
-    if (!chapter || !book || typeof navigator === 'undefined' || !('mediaSession' in navigator)) return
+    if (!mediaTitle || typeof navigator === 'undefined' || !('mediaSession' in navigator)) return
     const session = navigator.mediaSession
     const setHandler = (action: MediaSessionAction, handler: MediaSessionActionHandler | null) => {
       try { session.setActionHandler(action, handler) } catch { /* unsupported actions are normal on some browsers */ }
     }
     if (typeof MediaMetadata !== 'undefined') {
       try {
-        session.metadata = new MediaMetadata({ title: chapter.title, artist: '经典诵读', album: chapter.collection ?? book.title })
+        session.metadata = new MediaMetadata({ title: mediaTitle, artist: '经典诵读', album: mediaAlbum })
       } catch { /* older browsers may expose mediaSession without MediaMetadata */ }
     }
-    setHandler('play', () => { void audio.toggle() })
-    setHandler('pause', () => audio.audioRef.current?.pause())
-    setHandler('nexttrack', () => changeChapter(1))
-    setHandler('previoustrack', () => changeChapter(-1))
+    setHandler('nexttrack', () => changeMediaChapter(1))
+    setHandler('previoustrack', () => changeMediaChapter(-1))
+    if (wholeBookPlayback) {
+      // Let the browser own play, pause, and progress for the shared audio.
+      session.playbackState = 'none'
+      try { session.setPositionState?.() } catch { /* native position reporting may be unavailable */ }
+      return () => {
+        setHandler('nexttrack', null)
+        setHandler('previoustrack', null)
+        if (session.metadata?.title === mediaTitle) session.metadata = null
+      }
+    }
+    setHandler('play', () => onMediaPlay())
+    setHandler('pause', () => onMediaPause())
     setHandler('seekbackward', (details) => {
-      const element = audio.audioRef.current
+      const element = audioRef.current
       if (element) element.currentTime = Math.max(0, element.currentTime - (details.seekOffset ?? 10))
     })
     setHandler('seekforward', (details) => {
-      const element = audio.audioRef.current
+      const element = audioRef.current
       if (element) element.currentTime = Math.min(element.duration || Infinity, element.currentTime + (details.seekOffset ?? 10))
     })
     setHandler('seekto', (details) => {
-      const element = audio.audioRef.current
+      const element = audioRef.current
       if (!element || details.seekTime === undefined) return
-      const targetTime = (chapter.audioOffsetMs ?? 0) / 1000 + details.seekTime
+      const targetTime = mediaOffsetMs / 1000 + details.seekTime
       if (details.fastSeek && 'fastSeek' in element) element.fastSeek(targetTime)
       else element.currentTime = targetTime
     })
@@ -171,11 +202,11 @@ export function ChapterPage() {
       setHandler('seekbackward', null)
       setHandler('seekforward', null)
       setHandler('seekto', null)
-      if (session.metadata?.title === chapter.title) session.metadata = null
+      if (session.metadata?.title === mediaTitle) session.metadata = null
     }
-  }, [book?.title, chapter?.id, chapter?.title, chapter?.collection, nextChapter?.id, previousChapter?.id])
+  }, [audioRef, mediaAlbum, mediaChapterId, mediaOffsetMs, mediaTitle, wholeBookPlayback])
   useEffect(() => {
-    if (!chapter || typeof navigator === 'undefined' || !('mediaSession' in navigator)) return
+    if (!chapter || wholeBookPlayback || typeof navigator === 'undefined' || !('mediaSession' in navigator)) return
     const session = navigator.mediaSession
     session.playbackState = audio.isPlaying ? 'playing' : 'paused'
     const elementDuration = audio.audioRef.current?.duration ?? Number.NaN
@@ -184,7 +215,7 @@ export function ChapterPage() {
     try {
       session.setPositionState({ duration, playbackRate, position: Math.min(duration, Math.max(0, audio.positionMs / 1000)) })
     } catch { /* position state is optional and can be rejected while metadata loads */ }
-  }, [chapter?.id, chapter?.audioDurationMs, audio.isPlaying, audio.positionMs, playbackRate])
+  }, [chapter?.id, chapter?.audioDurationMs, audio.isPlaying, audio.positionMs, playbackRate, wholeBookPlayback])
   useEffect(() => {
     // Auto-follow uses scrollIntoView, which also emits scroll events. Listening
     // to scroll itself therefore immediately cancelled following after the

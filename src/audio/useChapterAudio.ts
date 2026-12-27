@@ -14,7 +14,7 @@ export function useChapterAudio(
   playbackRate: number,
   onActiveSegment: (segment: ReaderSegment | null, positionMs: number) => void,
   onPause: (positionMs: number) => void,
-  continuous?: { selectedChapter: ReaderChapter; selectionKey: string; nextOffsetMs?: number },
+  continuous?: { selectedChapter: ReaderChapter; selectionKey: string; nextOffsetMs?: number; autoAdvance: boolean },
 ) {
   const audioRef = useRef<HTMLAudioElement>(null)
   const [isPlaying, setIsPlaying] = useState(false)
@@ -103,6 +103,7 @@ export function useChapterAudio(
     const audio = audioRef.current
     if (!audio || !chapter.audioUrl || !playable.length) return false
     if (audio.paused) {
+      if (continuous?.autoAdvance) return playElement(audio)
       if (audio.currentTime <= audioOffsetMs / 1000 ||
           (nextOffsetMs !== undefined && audio.currentTime >= nextOffsetMs / 1000)) {
         return seekAndPlay(playable[0])

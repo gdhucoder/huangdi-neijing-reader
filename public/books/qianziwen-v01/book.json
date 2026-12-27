@@ -1,0 +1,23 @@
+{
+  "id": "qianziwen-v01",
+  "title": "千字文",
+  "subtitle": "周兴嗣 · 原文 · 注音 · 朗读",
+  "description": "全文分为十六段，配有拼音和逐字跟读。",
+  "author": "周兴嗣",
+  "dynasty": "南朝梁",
+  "edition": null,
+  "language": "zh-CN",
+  "reading_mode": "modern_standard_mandarin",
+  "audio": {
+    "format": "mp3"
+  },
+  "chapters": [
+    {
+      "id": "01a2b551-5c6e-729b-bdb0-31c4da687a27",
+      "order": 1,
+      "title": "千字文",
+      "content": "chapters/chapter-001.json",
+      "audio": "audio/chapter-001.mp3"
+    }
+  ]
+}

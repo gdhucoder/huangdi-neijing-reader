@@ -1,4 +1,4 @@
-import { readFileSync } from 'node:fs'
+import { existsSync, readFileSync } from 'node:fs'
 import { resolve } from 'node:path'
 import { describe, expect, it } from 'vitest'
 import { adaptBundle } from '../src/content/bundleAdapter'
@@ -6,6 +6,29 @@ import type { RawBundle } from '../src/content/bundleLoader'
 import { validPronunciation } from '../src/utils/pinyin'
 
 describe('formal AncientMedicalTTS bundle', () => {
+  it('includes the complete Thousand Character Classic with playable, annotated text', () => {
+    const root = resolve(process.cwd(), 'public/books/qianziwen-v01')
+    const catalog = JSON.parse(readFileSync(resolve(root, '../catalog.json'), 'utf8'))
+    const manifest = JSON.parse(readFileSync(resolve(root, 'manifest.json'), 'utf8'))
+    const book = JSON.parse(readFileSync(resolve(root, manifest.book), 'utf8'))
+    expect(catalog.books).toContainEqual(expect.objectContaining({ id: book.id, path: 'qianziwen-v01' }))
+    const chapters = book.chapters.map((entry: { content: string; audio: string }) => {
+      const chapter = JSON.parse(readFileSync(resolve(root, entry.content), 'utf8'))
+      expect(chapter.audio.src).toBe(entry.audio)
+      expect(existsSync(resolve(root, entry.audio))).toBe(true)
+      return chapter
+    })
+    const [chapter] = adaptBundle({ manifest, book, chapters } as RawBundle).chapters
+    expect(chapter.timelineValid).toBe(true)
+    expect(chapter.segments).toHaveLength(16)
+    const characters = chapter.segments.flatMap((segment) => segment.text.match(/\p{Script=Han}/gu) ?? [])
+    expect(characters).toHaveLength(1000)
+    for (const segment of chapter.segments) {
+      expect(validPronunciation(segment.pronunciationTokens, segment.text)).toBe(true)
+      expect(segment.pronunciationTimings?.length).toBeGreaterThan(0)
+    }
+  })
+
   it('adapts the imported six-chapter publication without changing its files', () => {
     const root = resolve(process.cwd(), 'public/books/huangdi-neijing-selected-v01')
     const manifest = JSON.parse(readFileSync(resolve(root, 'manifest.json'), 'utf8'))

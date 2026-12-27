@@ -21,6 +21,13 @@
       "title": "庄子内篇",
       "subtitle": "庄周 · 原文 · 注音 · 朗读",
       "description": "《庄子》内篇六篇，配有注音、朗读与白话解释。"
+    },
+    {
+      "id": "qianziwen-v01",
+      "path": "qianziwen-v01",
+      "title": "千字文",
+      "subtitle": "周兴嗣 · 原文 · 注音 · 朗读",
+      "description": "全文分为十六段，配有拼音和逐字跟读。"
     }
   ]
 }

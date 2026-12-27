@@ -1,4 +1,4 @@
-import { cleanup, fireEvent, render, screen } from '@testing-library/react'
+import { act, cleanup, fireEvent, render, screen } from '@testing-library/react'
 import { MemoryRouter, Route, Routes, useLocation } from 'react-router-dom'
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 import { getReaderBook } from '../src/content/contentProvider'
@@ -23,6 +23,7 @@ const book: ReaderBook = {
     segments: [{ id: `s${index + 1}`, order: 1, text, speakable: true, startMs: 0, endMs: 10_000 }],
   })),
 }
+const originalMediaSession = Object.getOwnPropertyDescriptor(navigator, 'mediaSession')
 
 function CurrentPath() {
   return <output aria-label="当前路由">{useLocation().pathname}</output>
@@ -61,6 +62,8 @@ beforeEach(() => {
 
 afterEach(() => {
   cleanup()
+  if (originalMediaSession) Object.defineProperty(navigator, 'mediaSession', originalMediaSession)
+  else Reflect.deleteProperty(navigator, 'mediaSession')
   useSettingsStore.setState(useSettingsStore.getInitialState())
   localStorage.clear()
   vi.restoreAllMocks()
@@ -120,6 +123,58 @@ describe('continuous Dao De Jing playback', () => {
     expect(seek).toHaveBeenCalledExactlyOnceWith(20)
     expect(play).toHaveBeenCalledOnce()
     expect(screen.getByLabelText('当前路由')).toHaveTextContent('/book/daodejing-v01/chapter/3')
+  })
+
+  it('resumes the shared track from its actual position when the visible chapter is behind', async () => {
+    const { audio, pause, play, seek, advanceTo } = await renderBook(true)
+    vi.spyOn(document, 'visibilityState', 'get').mockReturnValue('hidden')
+    advanceTo(12.5)
+    fireEvent.timeUpdate(audio)
+    pause()
+    fireEvent.pause(audio)
+
+    expect(screen.getByRole('heading', { name: '第1章' })).toBeInTheDocument()
+    await act(async () => { fireEvent.click(screen.getByRole('button', { name: '播放朗读' })) })
+    expect(audio.currentTime).toBe(12.5)
+    expect(seek).not.toHaveBeenCalled()
+    expect(play).toHaveBeenCalledOnce()
+  })
+
+  it('keeps the lock-screen session on the whole track and uses its actual chapter for Next', async () => {
+    const actions = new Map<MediaSessionAction, MediaSessionActionHandler | null>()
+    const session = {
+      playbackState: 'paused',
+      setPositionState: vi.fn(),
+      setActionHandler: vi.fn((action: MediaSessionAction, handler: MediaSessionActionHandler | null) => {
+        actions.set(action, handler)
+      }),
+    }
+    Object.defineProperty(navigator, 'mediaSession', { value: session, configurable: true })
+    const { audio, seek, advanceTo } = await renderBook(true)
+    expect(session.playbackState).toBe('none')
+    expect(actions.has('play')).toBe(false)
+    expect(actions.has('pause')).toBe(false)
+    expect(session.setPositionState).toHaveBeenCalledWith()
+    session.setActionHandler.mockClear()
+    session.setPositionState.mockClear()
+
+    advanceTo(12.5)
+    fireEvent.timeUpdate(audio)
+    await screen.findByRole('heading', { name: '第2章' })
+    advanceTo(4)
+    fireEvent.timeUpdate(audio)
+    await screen.findByRole('heading', { name: '第1章' })
+    expect(session.setActionHandler).not.toHaveBeenCalled()
+    expect(session.setPositionState).not.toHaveBeenCalled()
+
+    vi.spyOn(document, 'visibilityState', 'get').mockReturnValue('hidden')
+    advanceTo(12.5)
+    fireEvent.timeUpdate(audio)
+    const nextTrack = actions.get('nexttrack')
+    expect(nextTrack).toBeDefined()
+    await act(async () => { nextTrack?.({ action: 'nexttrack' }) })
+    await screen.findByRole('heading', { name: '第3章' })
+    expect(seek).toHaveBeenCalledExactlyOnceWith(20)
   })
 
   it('stops after the current chapter when automatic advance is off', async () => {

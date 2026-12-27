@@ -15,7 +15,7 @@ pnpm test
 pnpm build
 ```
 
-书库由 `public/books/catalog.json` 管理，目前包含 `huangdi-neijing-selected-v01`（《黄帝内经精选》）、`daodejing-v01`（《道德经》）和 `xiaoyaoyou-v01`（《庄子内篇》）。每本书的内容包放在 `public/books/<book-root>/`，内容路径必须保持相对路径，且不能使用 `..`。默认内容包仍可通过 `VITE_CONTENT_BASE_URL` 指向外部 CDN，例如 `https://content.example.com/huangdi-neijing-selected-v01/`。
+书库由 `public/books/catalog.json` 管理，目前包含 `huangdi-neijing-selected-v01`（《黄帝内经精选》）、`daodejing-v01`（《道德经》）、`xiaoyaoyou-v01`（《庄子内篇》）和 `qianziwen-v01`（《千字文》）。每本书的内容包放在 `public/books/<book-root>/`，内容路径必须保持相对路径，且不能使用 `..`。默认内容包仍可通过 `VITE_CONTENT_BASE_URL` 指向外部 CDN，例如 `https://content.example.com/huangdi-neijing-selected-v01/`。
 
 ## Publication Bundle v1
 
