@@ -48,6 +48,7 @@ if __name__ == "__main__":
             chapter = read(folder / item["content"])
             headings.update(chapter["title"])
             for segment in chapter["segments"]:
+                headings.update(segment.get("illustration", {}).get("title", ""))
                 body.update(segment["text"])
     DEST.mkdir(parents=True, exist_ok=True)
     generate(brush, "brush", signatures)

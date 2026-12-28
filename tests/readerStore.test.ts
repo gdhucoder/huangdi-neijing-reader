@@ -25,4 +25,21 @@ describe('reading progress', () => {
     saveProgress(moved)
     expect(readBookProgress(book)?.audioPositionMs).toBe(1000)
   })
+  it('restores both a full recording bookmark and a section bookmark to the correct picture page', () => {
+    const book = {
+      id: 'qianziwen-v01', title: '千字文', sources: [],
+      chapters: [0, 23558, 26250].map((audioOffsetMs, i) => ({
+        audioOffsetMs, id: 'page-' + i, order: i + 1, title: '图画', timelineValid: true,
+        legacySegmentId: i === 1 ? 'old-section' : undefined,
+        segments: [{ id: 'sentence-' + i, order: 1, text: '原文', startMs: 0, endMs: 3000, speakable: true }],
+      })),
+    }
+    for (const [chapterId, audioPositionMs] of [['page-0', 27000], ['page-1', 3442]] as const) {
+      saveProgress({ bookId: book.id, chapterId, segmentId: 'old-section', audioPositionMs })
+      const progress = readBookProgress(book)!
+      expect(progress).toMatchObject({ chapterId: 'page-2', segmentId: 'sentence-2', audioPositionMs: 750 })
+      saveProgress(progress)
+      expect(readBookProgress(book)?.audioPositionMs).toBe(750)
+    }
+  })
 })

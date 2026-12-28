@@ -23,9 +23,11 @@ export function ChapterDirectory({ open, chapters, currentChapterId, onClose, on
     <nav ref={list} className="chapter-directory" aria-label="章节目录">
       <ol>{chapters.map((chapter, index) => {
         const selected = chapter.id === currentChapterId
+        const picture = chapter.segments[0]?.illustration
         return <li key={chapter.id}>
           <button aria-current={selected ? 'page' : undefined} onClick={() => onSelect(chapter.id)}>
             <span className="chapter-number">{String(index + 1).padStart(2, '0')}</span>
+            {picture && <img className="chapter-thumbnail" loading="lazy" src={picture.thumbnail} alt="" width="78" height="52" />}
             <span className="chapter-name"><strong>{chapter.title}</strong>{chapter.subtitle && <small>{chapter.subtitle}</small>}</span>
             <Icon name={selected ? 'check' : 'forward'} size={selected ? 20 : 15} />
           </button>

@@ -231,3 +231,56 @@ ruby.reader-character { ruby-position: over; }
   .reader-header { padding-block: 3px; }
   .chapter-page { --player-space: calc(90px + env(safe-area-inset-bottom)); }
 }
+
+/* Picture-book pages fit one complete thought between the two fixed bars. */
+.picture-page .reader-main {
+  max-width: 560px;
+  padding-top: clamp(12px, 3svh, 32px);
+}
+.picture-page .reader-segment {
+  background: transparent;
+  margin-bottom: 0;
+  padding-block: 0;
+}
+.story-picture {
+  display: block;
+  width: min(100%, 492px, max(234px, 47svh));
+  margin: 0 auto clamp(14px, 3svh, 30px);
+  border-radius: 14px;
+  background: var(--wash);
+  box-shadow: 0 5px 12px #47321610;
+  overflow: hidden;
+}
+.story-picture img, .chapter-thumbnail {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 3 / 2;
+}
+.chapter-thumbnail {
+  flex: none;
+  width: clamp(54px, 18vw, 86px);
+  border-radius: 7px;
+  background: var(--wash);
+}
+.story-picture:active { filter: brightness(.96); }
+[data-paper="night"] .story-picture img { filter: brightness(.79); }
+.picture-page .reader-segment > p {
+  line-height: 1.9;
+}
+.picture-page .translation-wrap { margin-top: clamp(2px, 1svh, 14px); }
+.picture-page .translation-toggle { font-size: 1rem; }
+.picture-page .translation-text {
+  margin-top: .22rem;
+  line-height: 1.8;
+  padding: .83em .95em;
+  background: var(--surface);
+  color: var(--ink);
+  font-size: max(1.125rem, calc(var(--reader-font-size) * .67));
+  text-wrap: balance;
+}
+@media (max-height: 680px) {
+  .picture-page .reader-main { padding-top: 12px; }
+  .picture-page .translation-text { font-size: 1.05rem; padding: .55em .8em; line-height: 1.65; }
+  .picture-page .story-picture { width: min(100%, 40svh); margin-bottom: 10px; }
+}

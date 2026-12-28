@@ -12,14 +12,20 @@
   },
   "segments": [
     {
-      "id": "01a2b551-5c7a-7505-abcd-3a4591fdb195",
+      "id": "verse-027",
       "order": 1,
-      "text": "德建名立，形端表正。空谷传声，虚堂习听。祸因恶积，福缘善庆。尺璧非宝，寸阴是竞。",
-      "translation": "品德立住了，好名声才会跟着来。就像身子站直了，影子也端正。在空谷里喊一声，或在空屋里说句话，都能听见回声。人的所作所为也有回响，坏事做多了会招祸，善事积久了会带来福气。哪怕有一尺大的美玉，也比不上一寸光阴值得珍惜。",
+      "text": "德建名立，形端表正。",
+      "translation": "身子站得直，影子也端正。一个人常做好事，大家自然会说他好。",
+      "illustration": {
+        "title": "身子和影子",
+        "alt": "女孩挺直身子，墙上也映出笔直的影子",
+        "src": "illustrations/027.webp",
+        "thumbnail": "illustrations/small/027.webp"
+      },
       "speak_enabled": true,
       "start_ms": 0,
-      "end_ms": 12265,
-      "duration_ms": 12265,
+      "end_ms": 2714,
+      "duration_ms": 2714,
       "pronunciation": {
         "tokens": [
           {
@@ -74,186 +80,6 @@
             "text": "正",
             "reference_pinyin": "zheng4",
             "confirmed_pinyin": "zheng4",
-            "forced": true
-          },
-          {
-            "text": "。",
-            "reference_pinyin": null,
-            "confirmed_pinyin": null,
-            "forced": false
-          },
-          {
-            "text": "空",
-            "reference_pinyin": "kong1",
-            "confirmed_pinyin": "kong1",
-            "forced": true
-          },
-          {
-            "text": "谷",
-            "reference_pinyin": "gu3",
-            "confirmed_pinyin": "gu3",
-            "forced": true
-          },
-          {
-            "text": "传",
-            "reference_pinyin": "chuan2",
-            "confirmed_pinyin": "chuan2",
-            "forced": true
-          },
-          {
-            "text": "声",
-            "reference_pinyin": "sheng1",
-            "confirmed_pinyin": "sheng1",
-            "forced": true
-          },
-          {
-            "text": "，",
-            "reference_pinyin": null,
-            "confirmed_pinyin": null,
-            "forced": false
-          },
-          {
-            "text": "虚",
-            "reference_pinyin": "xu1",
-            "confirmed_pinyin": "xu1",
-            "forced": true
-          },
-          {
-            "text": "堂",
-            "reference_pinyin": "tang2",
-            "confirmed_pinyin": "tang2",
-            "forced": true
-          },
-          {
-            "text": "习",
-            "reference_pinyin": "xi2",
-            "confirmed_pinyin": "xi2",
-            "forced": true
-          },
-          {
-            "text": "听",
-            "reference_pinyin": "ting1",
-            "confirmed_pinyin": "ting1",
-            "forced": true
-          },
-          {
-            "text": "。",
-            "reference_pinyin": null,
-            "confirmed_pinyin": null,
-            "forced": false
-          },
-          {
-            "text": "祸",
-            "reference_pinyin": "huo4",
-            "confirmed_pinyin": "huo4",
-            "forced": true
-          },
-          {
-            "text": "因",
-            "reference_pinyin": "yin1",
-            "confirmed_pinyin": "yin1",
-            "forced": true
-          },
-          {
-            "text": "恶",
-            "reference_pinyin": "e4",
-            "confirmed_pinyin": "e4",
-            "forced": true
-          },
-          {
-            "text": "积",
-            "reference_pinyin": "ji1",
-            "confirmed_pinyin": "ji1",
-            "forced": true
-          },
-          {
-            "text": "，",
-            "reference_pinyin": null,
-            "confirmed_pinyin": null,
-            "forced": false
-          },
-          {
-            "text": "福",
-            "reference_pinyin": "fu2",
-            "confirmed_pinyin": "fu2",
-            "forced": true
-          },
-          {
-            "text": "缘",
-            "reference_pinyin": "yuan2",
-            "confirmed_pinyin": "yuan2",
-            "forced": true
-          },
-          {
-            "text": "善",
-            "reference_pinyin": "shan4",
-            "confirmed_pinyin": "shan4",
-            "forced": true
-          },
-          {
-            "text": "庆",
-            "reference_pinyin": "qing4",
-            "confirmed_pinyin": "qing4",
-            "forced": true
-          },
-          {
-            "text": "。",
-            "reference_pinyin": null,
-            "confirmed_pinyin": null,
-            "forced": false
-          },
-          {
-            "text": "尺",
-            "reference_pinyin": "chi3",
-            "confirmed_pinyin": "chi3",
-            "forced": true
-          },
-          {
-            "text": "璧",
-            "reference_pinyin": "bi4",
-            "confirmed_pinyin": "bi4",
-            "forced": true
-          },
-          {
-            "text": "非",
-            "reference_pinyin": "fei1",
-            "confirmed_pinyin": "fei1",
-            "forced": true
-          },
-          {
-            "text": "宝",
-            "reference_pinyin": "bao3",
-            "confirmed_pinyin": "bao3",
-            "forced": true
-          },
-          {
-            "text": "，",
-            "reference_pinyin": null,
-            "confirmed_pinyin": null,
-            "forced": false
-          },
-          {
-            "text": "寸",
-            "reference_pinyin": "cun4",
-            "confirmed_pinyin": "cun4",
-            "forced": true
-          },
-          {
-            "text": "阴",
-            "reference_pinyin": "yin1",
-            "confirmed_pinyin": "yin1",
-            "forced": true
-          },
-          {
-            "text": "是",
-            "reference_pinyin": "shi4",
-            "confirmed_pinyin": "shi4",
-            "forced": true
-          },
-          {
-            "text": "竞",
-            "reference_pinyin": "jing4",
-            "confirmed_pinyin": "jing4",
             "forced": true
           },
           {
@@ -323,195 +149,436 @@
             "pinyin": "PPP",
             "begin_ms": 2368,
             "end_ms": 2484
+          }
+        ]
+      }
+    },
+    {
+      "id": "verse-028",
+      "order": 2,
+      "text": "空谷传声，虚堂习听。",
+      "translation": "朝山谷喊一声“你好”，山谷也回你一声“你好”。在空荡荡的屋子里，也能听见回声。",
+      "illustration": {
+        "title": "山谷在回答",
+        "alt": "男孩把手拢在嘴边，朝空旷的山谷喊话",
+        "src": "illustrations/028.webp",
+        "thumbnail": "illustrations/small/028.webp"
+      },
+      "speak_enabled": true,
+      "start_ms": 2714,
+      "end_ms": 5727,
+      "duration_ms": 3013,
+      "pronunciation": {
+        "tokens": [
+          {
+            "text": "空",
+            "reference_pinyin": "kong1",
+            "confirmed_pinyin": "kong1",
+            "forced": true
           },
+          {
+            "text": "谷",
+            "reference_pinyin": "gu3",
+            "confirmed_pinyin": "gu3",
+            "forced": true
+          },
+          {
+            "text": "传",
+            "reference_pinyin": "chuan2",
+            "confirmed_pinyin": "chuan2",
+            "forced": true
+          },
+          {
+            "text": "声",
+            "reference_pinyin": "sheng1",
+            "confirmed_pinyin": "sheng1",
+            "forced": true
+          },
+          {
+            "text": "，",
+            "reference_pinyin": null,
+            "confirmed_pinyin": null,
+            "forced": false
+          },
+          {
+            "text": "虚",
+            "reference_pinyin": "xu1",
+            "confirmed_pinyin": "xu1",
+            "forced": true
+          },
+          {
+            "text": "堂",
+            "reference_pinyin": "tang2",
+            "confirmed_pinyin": "tang2",
+            "forced": true
+          },
+          {
+            "text": "习",
+            "reference_pinyin": "xi2",
+            "confirmed_pinyin": "xi2",
+            "forced": true
+          },
+          {
+            "text": "听",
+            "reference_pinyin": "ting1",
+            "confirmed_pinyin": "ting1",
+            "forced": true
+          },
+          {
+            "text": "。",
+            "reference_pinyin": null,
+            "confirmed_pinyin": null,
+            "forced": false
+          }
+        ],
+        "tts_actual": [
           {
             "text": "空",
             "pinyin": "kong1",
-            "begin_ms": 2944,
-            "end_ms": 3246
+            "begin_ms": 230,
+            "end_ms": 532
           },
           {
             "text": "谷",
             "pinyin": "gu3",
-            "begin_ms": 3246,
-            "end_ms": 3467
+            "begin_ms": 532,
+            "end_ms": 753
           },
           {
             "text": "传",
             "pinyin": "chuan2",
-            "begin_ms": 3467,
-            "end_ms": 3711
+            "begin_ms": 753,
+            "end_ms": 997
           },
           {
             "text": "声",
             "pinyin": "sheng1",
-            "begin_ms": 3711,
-            "end_ms": 4082
+            "begin_ms": 997,
+            "end_ms": 1368
           },
           {
             "text": "，",
             "pinyin": "PPP",
-            "begin_ms": 4082,
-            "end_ms": 4279
+            "begin_ms": 1368,
+            "end_ms": 1565
           },
           {
             "text": "虚",
             "pinyin": "xv1",
-            "begin_ms": 4279,
-            "end_ms": 4593
+            "begin_ms": 1565,
+            "end_ms": 1879
           },
           {
             "text": "堂",
             "pinyin": "tang2",
-            "begin_ms": 4593,
-            "end_ms": 4860
+            "begin_ms": 1879,
+            "end_ms": 2146
           },
           {
             "text": "习",
             "pinyin": "xi2",
-            "begin_ms": 4860,
-            "end_ms": 5115
+            "begin_ms": 2146,
+            "end_ms": 2401
           },
           {
             "text": "听",
             "pinyin": "ting1",
-            "begin_ms": 5115,
-            "end_ms": 5348
+            "begin_ms": 2401,
+            "end_ms": 2634
           },
           {
             "text": "。",
             "pinyin": "PPP",
-            "begin_ms": 5348,
-            "end_ms": 5464
+            "begin_ms": 2634,
+            "end_ms": 2750
+          }
+        ]
+      }
+    },
+    {
+      "id": "verse-029",
+      "order": 3,
+      "text": "祸因恶积，福缘善庆。",
+      "translation": "坏事做多了，容易惹来麻烦。好事一件件攒起来，就像小树长大了，能给大家遮阴。",
+      "illustration": {
+        "title": "一件件小事",
+        "alt": "孩子们给小树浇水，大树下坐着乘凉的人",
+        "src": "illustrations/029.webp",
+        "thumbnail": "illustrations/small/029.webp"
+      },
+      "speak_enabled": true,
+      "start_ms": 5727,
+      "end_ms": 8770,
+      "duration_ms": 3043,
+      "pronunciation": {
+        "tokens": [
+          {
+            "text": "祸",
+            "reference_pinyin": "huo4",
+            "confirmed_pinyin": "huo4",
+            "forced": true
           },
+          {
+            "text": "因",
+            "reference_pinyin": "yin1",
+            "confirmed_pinyin": "yin1",
+            "forced": true
+          },
+          {
+            "text": "恶",
+            "reference_pinyin": "e4",
+            "confirmed_pinyin": "e4",
+            "forced": true
+          },
+          {
+            "text": "积",
+            "reference_pinyin": "ji1",
+            "confirmed_pinyin": "ji1",
+            "forced": true
+          },
+          {
+            "text": "，",
+            "reference_pinyin": null,
+            "confirmed_pinyin": null,
+            "forced": false
+          },
+          {
+            "text": "福",
+            "reference_pinyin": "fu2",
+            "confirmed_pinyin": "fu2",
+            "forced": true
+          },
+          {
+            "text": "缘",
+            "reference_pinyin": "yuan2",
+            "confirmed_pinyin": "yuan2",
+            "forced": true
+          },
+          {
+            "text": "善",
+            "reference_pinyin": "shan4",
+            "confirmed_pinyin": "shan4",
+            "forced": true
+          },
+          {
+            "text": "庆",
+            "reference_pinyin": "qing4",
+            "confirmed_pinyin": "qing4",
+            "forced": true
+          },
+          {
+            "text": "。",
+            "reference_pinyin": null,
+            "confirmed_pinyin": null,
+            "forced": false
+          }
+        ],
+        "tts_actual": [
           {
             "text": "祸",
             "pinyin": "huo4",
-            "begin_ms": 5990,
-            "end_ms": 6373
+            "begin_ms": 263,
+            "end_ms": 646
           },
           {
             "text": "因",
             "pinyin": "yin1",
-            "begin_ms": 6373,
-            "end_ms": 6593
+            "begin_ms": 646,
+            "end_ms": 866
           },
           {
             "text": "恶",
             "pinyin": "e4",
-            "begin_ms": 6593,
-            "end_ms": 6802
+            "begin_ms": 866,
+            "end_ms": 1075
           },
           {
             "text": "积",
             "pinyin": "ji1",
-            "begin_ms": 6802,
-            "end_ms": 7116
+            "begin_ms": 1075,
+            "end_ms": 1389
           },
           {
             "text": "，",
             "pinyin": "PPP",
-            "begin_ms": 7116,
-            "end_ms": 7313
+            "begin_ms": 1389,
+            "end_ms": 1586
           },
           {
             "text": "福",
             "pinyin": "fu2",
-            "begin_ms": 7313,
-            "end_ms": 7627
+            "begin_ms": 1586,
+            "end_ms": 1900
           },
           {
             "text": "缘",
             "pinyin": "yvan2",
-            "begin_ms": 7627,
-            "end_ms": 7813
+            "begin_ms": 1900,
+            "end_ms": 2086
           },
           {
             "text": "善",
             "pinyin": "shan4",
-            "begin_ms": 7813,
-            "end_ms": 8068
+            "begin_ms": 2086,
+            "end_ms": 2341
           },
           {
             "text": "庆",
             "pinyin": "qing4",
-            "begin_ms": 8068,
-            "end_ms": 8370
+            "begin_ms": 2341,
+            "end_ms": 2643
           },
           {
             "text": "。",
             "pinyin": "PPP",
-            "begin_ms": 8370,
-            "end_ms": 8463
+            "begin_ms": 2643,
+            "end_ms": 2736
+          }
+        ]
+      }
+    },
+    {
+      "id": "verse-030",
+      "order": 4,
+      "text": "尺璧非宝，寸阴是竞。",
+      "translation": "圆圆的美玉有一尺那么大，也比不上短短的一段时光。玉可以留住，时间过去就回不来了。",
+      "illustration": {
+        "title": "比美玉还宝贵",
+        "alt": "书桌旁放着一块圆玉和用日影计时的日晷",
+        "src": "illustrations/030.webp",
+        "thumbnail": "illustrations/small/030.webp"
+      },
+      "speak_enabled": true,
+      "start_ms": 8770,
+      "end_ms": 12265,
+      "duration_ms": 3495,
+      "pronunciation": {
+        "tokens": [
+          {
+            "text": "尺",
+            "reference_pinyin": "chi3",
+            "confirmed_pinyin": "chi3",
+            "forced": true
           },
+          {
+            "text": "璧",
+            "reference_pinyin": "bi4",
+            "confirmed_pinyin": "bi4",
+            "forced": true
+          },
+          {
+            "text": "非",
+            "reference_pinyin": "fei1",
+            "confirmed_pinyin": "fei1",
+            "forced": true
+          },
+          {
+            "text": "宝",
+            "reference_pinyin": "bao3",
+            "confirmed_pinyin": "bao3",
+            "forced": true
+          },
+          {
+            "text": "，",
+            "reference_pinyin": null,
+            "confirmed_pinyin": null,
+            "forced": false
+          },
+          {
+            "text": "寸",
+            "reference_pinyin": "cun4",
+            "confirmed_pinyin": "cun4",
+            "forced": true
+          },
+          {
+            "text": "阴",
+            "reference_pinyin": "yin1",
+            "confirmed_pinyin": "yin1",
+            "forced": true
+          },
+          {
+            "text": "是",
+            "reference_pinyin": "shi4",
+            "confirmed_pinyin": "shi4",
+            "forced": true
+          },
+          {
+            "text": "竞",
+            "reference_pinyin": "jing4",
+            "confirmed_pinyin": "jing4",
+            "forced": true
+          },
+          {
+            "text": "。",
+            "reference_pinyin": null,
+            "confirmed_pinyin": null,
+            "forced": false
+          }
+        ],
+        "tts_actual": [
           {
             "text": "尺",
             "pinyin": "chi3",
-            "begin_ms": 9076,
-            "end_ms": 9413
+            "begin_ms": 306,
+            "end_ms": 643
           },
           {
             "text": "璧",
             "pinyin": "bi4",
-            "begin_ms": 9413,
-            "end_ms": 9634
+            "begin_ms": 643,
+            "end_ms": 864
           },
           {
             "text": "非",
             "pinyin": "fei1",
-            "begin_ms": 9634,
-            "end_ms": 9854
+            "begin_ms": 864,
+            "end_ms": 1084
           },
           {
             "text": "宝",
             "pinyin": "bao3",
-            "begin_ms": 9854,
-            "end_ms": 10179
+            "begin_ms": 1084,
+            "end_ms": 1409
           },
           {
             "text": "，",
             "pinyin": "PPP",
-            "begin_ms": 10179,
-            "end_ms": 10365
+            "begin_ms": 1409,
+            "end_ms": 1595
           },
           {
             "text": "寸",
             "pinyin": "cun4",
-            "begin_ms": 10365,
-            "end_ms": 10632
+            "begin_ms": 1595,
+            "end_ms": 1862
           },
           {
             "text": "阴",
             "pinyin": "yin1",
-            "begin_ms": 10632,
-            "end_ms": 10853
+            "begin_ms": 1862,
+            "end_ms": 2083
           },
           {
             "text": "是",
             "pinyin": "shi4",
-            "begin_ms": 10853,
-            "end_ms": 11096
+            "begin_ms": 2083,
+            "end_ms": 2326
           },
           {
             "text": "竞",
             "pinyin": "jing4",
-            "begin_ms": 11096,
-            "end_ms": 11329
+            "begin_ms": 2326,
+            "end_ms": 2559
           },
           {
             "text": "。",
             "pinyin": "PPP",
-            "begin_ms": 11329,
-            "end_ms": 11433
-          },
-          {
-            "text": "",
-            "pinyin": "SIL",
-            "begin_ms": 11433,
-            "end_ms": 12264
+            "begin_ms": 2559,
+            "end_ms": 2663
           }
         ]
       }
     }
-  ]
+  ],
+  "legacy_segment_id": "01a2b551-5c7a-7505-abcd-3a4591fdb195"
 }

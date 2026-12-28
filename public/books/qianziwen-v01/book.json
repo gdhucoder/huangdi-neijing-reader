@@ -1,8 +1,8 @@
 {
   "id": "qianziwen-v01",
   "title": "千字文",
-  "subtitle": "周兴嗣 · 十六段 · 注音 · 朗读",
-  "description": "全书十六段，可分段选读或连续听读。每段配有拼音、逐字跟读和白话解释。",
+  "subtitle": "周兴嗣 · 125 章 · 图画版",
+  "description": "每章八个字，一幅画，一段白话。可以看图猜一猜，再听听原文怎么读。打开“自动播放下一章”，就能从这一句接着往下听。",
   "author": "周兴嗣",
   "dynasty": "南朝梁",
   "edition": null,
@@ -126,6 +126,17 @@
       "title": "年矢每催，曦晖朗曜",
       "content": "chapters/chapter-016.json",
       "audio": "audio/chapter-001.mp3"
+    }
+  ],
+  "chapter_unit": "segment",
+  "sources": [
+    {
+      "label": "关于配图",
+      "value": "画面根据句意用 AI 绘制，帮助孩子想象文中的场景。人物、服饰和器物是示意画。"
+    },
+    {
+      "label": "关于白话",
+      "value": "每句都配有适合亲子共读的解释。有些句子写的是古代的习俗和传说，可以和孩子聊聊它们跟今天有什么不同。"
     }
   ]
 }

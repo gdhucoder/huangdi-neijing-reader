@@ -12,14 +12,20 @@
   },
   "segments": [
     {
-      "id": "01a2b551-5c7d-7381-a925-cece6467f86a",
+      "id": "verse-039",
       "order": 1,
-      "text": "学优登仕，摄职从政。存以甘棠，去而益咏。乐殊贵贱，礼别尊卑。上和下睦，夫唱妇随。外受傅训，入奉母仪。诸姑伯叔，犹子比儿。孔怀兄弟，同气连枝。交友投分，切磨箴规。",
-      "translation": "学有所成，就可以出来做官，为百姓办事。相传召公曾在甘棠树下听取民情，他离开后，人们舍不得砍那棵树，还写诗怀念他。古代的礼乐按身份分等，讲究上下和睦，夫妻相应。在外听老师教导，回家向母亲学习。姑母、伯父和叔父都把晚辈当自己的孩子疼爱。兄弟就像同一棵树上的枝条，彼此相亲。朋友意气相投，还要一起钻研学问，有过失就互相提醒。",
+      "text": "学优登仕，摄职从政。",
+      "translation": "古时候，书读得好、有本领的人，可以去做官，用学来的本领帮百姓办事。",
+      "illustration": {
+        "title": "学来本领帮大家",
+        "alt": "年轻官员拿着书卷，听农人说田里的事",
+        "src": "illustrations/039.webp",
+        "thumbnail": "illustrations/small/039.webp"
+      },
       "speak_enabled": true,
       "start_ms": 0,
-      "end_ms": 23257,
-      "duration_ms": 23257,
+      "end_ms": 2750,
+      "duration_ms": 2750,
       "pronunciation": {
         "tokens": [
           {
@@ -74,426 +80,6 @@
             "text": "政",
             "reference_pinyin": "zheng4",
             "confirmed_pinyin": "zheng4",
-            "forced": true
-          },
-          {
-            "text": "。",
-            "reference_pinyin": null,
-            "confirmed_pinyin": null,
-            "forced": false
-          },
-          {
-            "text": "存",
-            "reference_pinyin": "cun2",
-            "confirmed_pinyin": "cun2",
-            "forced": true
-          },
-          {
-            "text": "以",
-            "reference_pinyin": "yi3",
-            "confirmed_pinyin": "yi3",
-            "forced": true
-          },
-          {
-            "text": "甘",
-            "reference_pinyin": "gan1",
-            "confirmed_pinyin": "gan1",
-            "forced": true
-          },
-          {
-            "text": "棠",
-            "reference_pinyin": "tang2",
-            "confirmed_pinyin": "tang2",
-            "forced": true
-          },
-          {
-            "text": "，",
-            "reference_pinyin": null,
-            "confirmed_pinyin": null,
-            "forced": false
-          },
-          {
-            "text": "去",
-            "reference_pinyin": "qu4",
-            "confirmed_pinyin": "qu4",
-            "forced": true
-          },
-          {
-            "text": "而",
-            "reference_pinyin": "er2",
-            "confirmed_pinyin": "er2",
-            "forced": true
-          },
-          {
-            "text": "益",
-            "reference_pinyin": "yi4",
-            "confirmed_pinyin": "yi4",
-            "forced": true
-          },
-          {
-            "text": "咏",
-            "reference_pinyin": "yong3",
-            "confirmed_pinyin": "yong3",
-            "forced": true
-          },
-          {
-            "text": "。",
-            "reference_pinyin": null,
-            "confirmed_pinyin": null,
-            "forced": false
-          },
-          {
-            "text": "乐",
-            "reference_pinyin": "yue4",
-            "confirmed_pinyin": "yue4",
-            "forced": true
-          },
-          {
-            "text": "殊",
-            "reference_pinyin": "shu1",
-            "confirmed_pinyin": "shu1",
-            "forced": true
-          },
-          {
-            "text": "贵",
-            "reference_pinyin": "gui4",
-            "confirmed_pinyin": "gui4",
-            "forced": true
-          },
-          {
-            "text": "贱",
-            "reference_pinyin": "jian4",
-            "confirmed_pinyin": "jian4",
-            "forced": true
-          },
-          {
-            "text": "，",
-            "reference_pinyin": null,
-            "confirmed_pinyin": null,
-            "forced": false
-          },
-          {
-            "text": "礼",
-            "reference_pinyin": "li3",
-            "confirmed_pinyin": "li3",
-            "forced": true
-          },
-          {
-            "text": "别",
-            "reference_pinyin": "bie2",
-            "confirmed_pinyin": "bie2",
-            "forced": true
-          },
-          {
-            "text": "尊",
-            "reference_pinyin": "zun1",
-            "confirmed_pinyin": "zun1",
-            "forced": true
-          },
-          {
-            "text": "卑",
-            "reference_pinyin": "bei1",
-            "confirmed_pinyin": "bei1",
-            "forced": true
-          },
-          {
-            "text": "。",
-            "reference_pinyin": null,
-            "confirmed_pinyin": null,
-            "forced": false
-          },
-          {
-            "text": "上",
-            "reference_pinyin": "shang4",
-            "confirmed_pinyin": "shang4",
-            "forced": true
-          },
-          {
-            "text": "和",
-            "reference_pinyin": "he2",
-            "confirmed_pinyin": "he2",
-            "forced": true
-          },
-          {
-            "text": "下",
-            "reference_pinyin": "xia4",
-            "confirmed_pinyin": "xia4",
-            "forced": true
-          },
-          {
-            "text": "睦",
-            "reference_pinyin": "mu4",
-            "confirmed_pinyin": "mu4",
-            "forced": true
-          },
-          {
-            "text": "，",
-            "reference_pinyin": null,
-            "confirmed_pinyin": null,
-            "forced": false
-          },
-          {
-            "text": "夫",
-            "reference_pinyin": "fu1",
-            "confirmed_pinyin": "fu1",
-            "forced": true
-          },
-          {
-            "text": "唱",
-            "reference_pinyin": "chang4",
-            "confirmed_pinyin": "chang4",
-            "forced": true
-          },
-          {
-            "text": "妇",
-            "reference_pinyin": "fu4",
-            "confirmed_pinyin": "fu4",
-            "forced": true
-          },
-          {
-            "text": "随",
-            "reference_pinyin": "sui2",
-            "confirmed_pinyin": "sui2",
-            "forced": true
-          },
-          {
-            "text": "。",
-            "reference_pinyin": null,
-            "confirmed_pinyin": null,
-            "forced": false
-          },
-          {
-            "text": "外",
-            "reference_pinyin": "wai4",
-            "confirmed_pinyin": "wai4",
-            "forced": true
-          },
-          {
-            "text": "受",
-            "reference_pinyin": "shou4",
-            "confirmed_pinyin": "shou4",
-            "forced": true
-          },
-          {
-            "text": "傅",
-            "reference_pinyin": "fu4",
-            "confirmed_pinyin": "fu4",
-            "forced": true
-          },
-          {
-            "text": "训",
-            "reference_pinyin": "xun4",
-            "confirmed_pinyin": "xun4",
-            "forced": true
-          },
-          {
-            "text": "，",
-            "reference_pinyin": null,
-            "confirmed_pinyin": null,
-            "forced": false
-          },
-          {
-            "text": "入",
-            "reference_pinyin": "ru4",
-            "confirmed_pinyin": "ru4",
-            "forced": true
-          },
-          {
-            "text": "奉",
-            "reference_pinyin": "feng4",
-            "confirmed_pinyin": "feng4",
-            "forced": true
-          },
-          {
-            "text": "母",
-            "reference_pinyin": "mu3",
-            "confirmed_pinyin": "mu3",
-            "forced": true
-          },
-          {
-            "text": "仪",
-            "reference_pinyin": "yi2",
-            "confirmed_pinyin": "yi2",
-            "forced": true
-          },
-          {
-            "text": "。",
-            "reference_pinyin": null,
-            "confirmed_pinyin": null,
-            "forced": false
-          },
-          {
-            "text": "诸",
-            "reference_pinyin": "zhu1",
-            "confirmed_pinyin": "zhu1",
-            "forced": true
-          },
-          {
-            "text": "姑",
-            "reference_pinyin": "gu1",
-            "confirmed_pinyin": "gu1",
-            "forced": true
-          },
-          {
-            "text": "伯",
-            "reference_pinyin": "bo2",
-            "confirmed_pinyin": "bo2",
-            "forced": true
-          },
-          {
-            "text": "叔",
-            "reference_pinyin": "shu1",
-            "confirmed_pinyin": "shu1",
-            "forced": true
-          },
-          {
-            "text": "，",
-            "reference_pinyin": null,
-            "confirmed_pinyin": null,
-            "forced": false
-          },
-          {
-            "text": "犹",
-            "reference_pinyin": "you2",
-            "confirmed_pinyin": "you2",
-            "forced": true
-          },
-          {
-            "text": "子",
-            "reference_pinyin": "zi3",
-            "confirmed_pinyin": "zi3",
-            "forced": true
-          },
-          {
-            "text": "比",
-            "reference_pinyin": "bi3",
-            "confirmed_pinyin": "bi3",
-            "forced": true
-          },
-          {
-            "text": "儿",
-            "reference_pinyin": "er2",
-            "confirmed_pinyin": "er2",
-            "forced": true
-          },
-          {
-            "text": "。",
-            "reference_pinyin": null,
-            "confirmed_pinyin": null,
-            "forced": false
-          },
-          {
-            "text": "孔",
-            "reference_pinyin": "kong3",
-            "confirmed_pinyin": "kong3",
-            "forced": true
-          },
-          {
-            "text": "怀",
-            "reference_pinyin": "huai2",
-            "confirmed_pinyin": "huai2",
-            "forced": true
-          },
-          {
-            "text": "兄",
-            "reference_pinyin": "xiong1",
-            "confirmed_pinyin": "xiong1",
-            "forced": true
-          },
-          {
-            "text": "弟",
-            "reference_pinyin": "di4",
-            "confirmed_pinyin": "di4",
-            "forced": true
-          },
-          {
-            "text": "，",
-            "reference_pinyin": null,
-            "confirmed_pinyin": null,
-            "forced": false
-          },
-          {
-            "text": "同",
-            "reference_pinyin": "tong2",
-            "confirmed_pinyin": "tong2",
-            "forced": true
-          },
-          {
-            "text": "气",
-            "reference_pinyin": "qi4",
-            "confirmed_pinyin": "qi4",
-            "forced": true
-          },
-          {
-            "text": "连",
-            "reference_pinyin": "lian2",
-            "confirmed_pinyin": "lian2",
-            "forced": true
-          },
-          {
-            "text": "枝",
-            "reference_pinyin": "zhi1",
-            "confirmed_pinyin": "zhi1",
-            "forced": true
-          },
-          {
-            "text": "。",
-            "reference_pinyin": null,
-            "confirmed_pinyin": null,
-            "forced": false
-          },
-          {
-            "text": "交",
-            "reference_pinyin": "jiao1",
-            "confirmed_pinyin": "jiao1",
-            "forced": true
-          },
-          {
-            "text": "友",
-            "reference_pinyin": "you3",
-            "confirmed_pinyin": "you3",
-            "forced": true
-          },
-          {
-            "text": "投",
-            "reference_pinyin": "tou2",
-            "confirmed_pinyin": "tou2",
-            "forced": true
-          },
-          {
-            "text": "分",
-            "reference_pinyin": "fen4",
-            "confirmed_pinyin": "fen4",
-            "forced": true
-          },
-          {
-            "text": "，",
-            "reference_pinyin": null,
-            "confirmed_pinyin": null,
-            "forced": false
-          },
-          {
-            "text": "切",
-            "reference_pinyin": "qie1",
-            "confirmed_pinyin": "qie1",
-            "forced": true
-          },
-          {
-            "text": "磨",
-            "reference_pinyin": "mo2",
-            "confirmed_pinyin": "mo2",
-            "forced": true
-          },
-          {
-            "text": "箴",
-            "reference_pinyin": "zhen1",
-            "confirmed_pinyin": "zhen1",
-            "forced": true
-          },
-          {
-            "text": "规",
-            "reference_pinyin": "gui1",
-            "confirmed_pinyin": "gui1",
             "forced": true
           },
           {
@@ -563,435 +149,1004 @@
             "pinyin": "PPP",
             "begin_ms": 2380,
             "end_ms": 2507
+          }
+        ]
+      }
+    },
+    {
+      "id": "verse-040",
+      "order": 2,
+      "text": "存以甘棠，去而益咏。",
+      "translation": "相传召公常在甘棠树下听百姓说心里话。他走了，大家舍不得砍这棵树，还唱歌想念他。",
+      "illustration": {
+        "title": "舍不得砍的树",
+        "alt": "村民在开满白花的树上系红丝带，远处的官员渐渐走远",
+        "src": "illustrations/040.webp",
+        "thumbnail": "illustrations/small/040.webp"
+      },
+      "speak_enabled": true,
+      "start_ms": 2750,
+      "end_ms": 5492,
+      "duration_ms": 2742,
+      "pronunciation": {
+        "tokens": [
+          {
+            "text": "存",
+            "reference_pinyin": "cun2",
+            "confirmed_pinyin": "cun2",
+            "forced": true
           },
+          {
+            "text": "以",
+            "reference_pinyin": "yi3",
+            "confirmed_pinyin": "yi3",
+            "forced": true
+          },
+          {
+            "text": "甘",
+            "reference_pinyin": "gan1",
+            "confirmed_pinyin": "gan1",
+            "forced": true
+          },
+          {
+            "text": "棠",
+            "reference_pinyin": "tang2",
+            "confirmed_pinyin": "tang2",
+            "forced": true
+          },
+          {
+            "text": "，",
+            "reference_pinyin": null,
+            "confirmed_pinyin": null,
+            "forced": false
+          },
+          {
+            "text": "去",
+            "reference_pinyin": "qu4",
+            "confirmed_pinyin": "qu4",
+            "forced": true
+          },
+          {
+            "text": "而",
+            "reference_pinyin": "er2",
+            "confirmed_pinyin": "er2",
+            "forced": true
+          },
+          {
+            "text": "益",
+            "reference_pinyin": "yi4",
+            "confirmed_pinyin": "yi4",
+            "forced": true
+          },
+          {
+            "text": "咏",
+            "reference_pinyin": "yong3",
+            "confirmed_pinyin": "yong3",
+            "forced": true
+          },
+          {
+            "text": "。",
+            "reference_pinyin": null,
+            "confirmed_pinyin": null,
+            "forced": false
+          }
+        ],
+        "tts_actual": [
           {
             "text": "存",
             "pinyin": "cun2",
-            "begin_ms": 2992,
-            "end_ms": 3283
+            "begin_ms": 242,
+            "end_ms": 533
           },
           {
             "text": "以",
             "pinyin": "yi3",
-            "begin_ms": 3283,
-            "end_ms": 3480
+            "begin_ms": 533,
+            "end_ms": 730
           },
           {
             "text": "甘",
             "pinyin": "gan1",
-            "begin_ms": 3480,
-            "end_ms": 3654
+            "begin_ms": 730,
+            "end_ms": 904
           },
           {
             "text": "棠",
             "pinyin": "tang2",
-            "begin_ms": 3654,
-            "end_ms": 4084
+            "begin_ms": 904,
+            "end_ms": 1334
           },
           {
             "text": "，",
             "pinyin": "PPP",
-            "begin_ms": 4084,
-            "end_ms": 4258
+            "begin_ms": 1334,
+            "end_ms": 1508
           },
           {
             "text": "去",
             "pinyin": "qv4",
-            "begin_ms": 4258,
-            "end_ms": 4548
+            "begin_ms": 1508,
+            "end_ms": 1798
           },
           {
             "text": "而",
             "pinyin": "er2",
-            "begin_ms": 4548,
-            "end_ms": 4711
+            "begin_ms": 1798,
+            "end_ms": 1961
           },
           {
             "text": "益",
             "pinyin": "yi4",
-            "begin_ms": 4711,
-            "end_ms": 4931
+            "begin_ms": 1961,
+            "end_ms": 2181
           },
           {
             "text": "咏",
             "pinyin": "yong3",
-            "begin_ms": 4931,
-            "end_ms": 5152
+            "begin_ms": 2181,
+            "end_ms": 2402
           },
           {
             "text": "。",
             "pinyin": "PPP",
-            "begin_ms": 5152,
-            "end_ms": 5245
+            "begin_ms": 2402,
+            "end_ms": 2495
+          }
+        ]
+      }
+    },
+    {
+      "id": "verse-041",
+      "order": 3,
+      "text": "乐殊贵贱，礼别尊卑。",
+      "translation": "古时候，身份不同，典礼上能用的乐器、能演奏的曲子和行礼的规矩也不一样。",
+      "illustration": {
+        "title": "古人的礼和乐",
+        "alt": "乐师在铜钟旁演奏，官员们向君王行礼",
+        "src": "illustrations/041.webp",
+        "thumbnail": "illustrations/small/041.webp"
+      },
+      "speak_enabled": true,
+      "start_ms": 5492,
+      "end_ms": 8356,
+      "duration_ms": 2864,
+      "pronunciation": {
+        "tokens": [
+          {
+            "text": "乐",
+            "reference_pinyin": "yue4",
+            "confirmed_pinyin": "yue4",
+            "forced": true
           },
+          {
+            "text": "殊",
+            "reference_pinyin": "shu1",
+            "confirmed_pinyin": "shu1",
+            "forced": true
+          },
+          {
+            "text": "贵",
+            "reference_pinyin": "gui4",
+            "confirmed_pinyin": "gui4",
+            "forced": true
+          },
+          {
+            "text": "贱",
+            "reference_pinyin": "jian4",
+            "confirmed_pinyin": "jian4",
+            "forced": true
+          },
+          {
+            "text": "，",
+            "reference_pinyin": null,
+            "confirmed_pinyin": null,
+            "forced": false
+          },
+          {
+            "text": "礼",
+            "reference_pinyin": "li3",
+            "confirmed_pinyin": "li3",
+            "forced": true
+          },
+          {
+            "text": "别",
+            "reference_pinyin": "bie2",
+            "confirmed_pinyin": "bie2",
+            "forced": true
+          },
+          {
+            "text": "尊",
+            "reference_pinyin": "zun1",
+            "confirmed_pinyin": "zun1",
+            "forced": true
+          },
+          {
+            "text": "卑",
+            "reference_pinyin": "bei1",
+            "confirmed_pinyin": "bei1",
+            "forced": true
+          },
+          {
+            "text": "。",
+            "reference_pinyin": null,
+            "confirmed_pinyin": null,
+            "forced": false
+          }
+        ],
+        "tts_actual": [
           {
             "text": "乐",
             "pinyin": "yve4",
-            "begin_ms": 5738,
-            "end_ms": 6029
+            "begin_ms": 246,
+            "end_ms": 537
           },
           {
             "text": "殊",
             "pinyin": "shu1",
-            "begin_ms": 6029,
-            "end_ms": 6249
+            "begin_ms": 537,
+            "end_ms": 757
           },
           {
             "text": "贵",
             "pinyin": "gui4",
-            "begin_ms": 6249,
-            "end_ms": 6481
+            "begin_ms": 757,
+            "end_ms": 989
           },
           {
             "text": "贱",
             "pinyin": "jian4",
-            "begin_ms": 6481,
-            "end_ms": 6853
+            "begin_ms": 989,
+            "end_ms": 1361
           },
           {
             "text": "，",
             "pinyin": "PPP",
-            "begin_ms": 6853,
-            "end_ms": 7039
+            "begin_ms": 1361,
+            "end_ms": 1547
           },
           {
             "text": "礼",
             "pinyin": "li3",
-            "begin_ms": 7039,
-            "end_ms": 7306
+            "begin_ms": 1547,
+            "end_ms": 1814
           },
           {
             "text": "别",
             "pinyin": "bie2",
-            "begin_ms": 7306,
-            "end_ms": 7515
+            "begin_ms": 1814,
+            "end_ms": 2023
           },
           {
             "text": "尊",
             "pinyin": "zun1",
-            "begin_ms": 7515,
-            "end_ms": 7700
+            "begin_ms": 2023,
+            "end_ms": 2208
           },
           {
             "text": "卑",
             "pinyin": "bei1",
-            "begin_ms": 7700,
-            "end_ms": 8049
+            "begin_ms": 2208,
+            "end_ms": 2557
           },
           {
             "text": "。",
             "pinyin": "PPP",
-            "begin_ms": 8049,
-            "end_ms": 8142
+            "begin_ms": 2557,
+            "end_ms": 2650
+          }
+        ]
+      }
+    },
+    {
+      "id": "verse-042",
+      "order": 4,
+      "text": "上和下睦，夫唱妇随。",
+      "translation": "一家人和和气气。古人常说丈夫带头、妻子配合，今天家里的事，大家可以商量着一起做。",
+      "illustration": {
+        "title": "一家人一起忙",
+        "alt": "一家人围在桌边，夫妻俩一起做面食",
+        "src": "illustrations/042.webp",
+        "thumbnail": "illustrations/small/042.webp"
+      },
+      "speak_enabled": true,
+      "start_ms": 8356,
+      "end_ms": 11244,
+      "duration_ms": 2888,
+      "pronunciation": {
+        "tokens": [
+          {
+            "text": "上",
+            "reference_pinyin": "shang4",
+            "confirmed_pinyin": "shang4",
+            "forced": true
           },
+          {
+            "text": "和",
+            "reference_pinyin": "he2",
+            "confirmed_pinyin": "he2",
+            "forced": true
+          },
+          {
+            "text": "下",
+            "reference_pinyin": "xia4",
+            "confirmed_pinyin": "xia4",
+            "forced": true
+          },
+          {
+            "text": "睦",
+            "reference_pinyin": "mu4",
+            "confirmed_pinyin": "mu4",
+            "forced": true
+          },
+          {
+            "text": "，",
+            "reference_pinyin": null,
+            "confirmed_pinyin": null,
+            "forced": false
+          },
+          {
+            "text": "夫",
+            "reference_pinyin": "fu1",
+            "confirmed_pinyin": "fu1",
+            "forced": true
+          },
+          {
+            "text": "唱",
+            "reference_pinyin": "chang4",
+            "confirmed_pinyin": "chang4",
+            "forced": true
+          },
+          {
+            "text": "妇",
+            "reference_pinyin": "fu4",
+            "confirmed_pinyin": "fu4",
+            "forced": true
+          },
+          {
+            "text": "随",
+            "reference_pinyin": "sui2",
+            "confirmed_pinyin": "sui2",
+            "forced": true
+          },
+          {
+            "text": "。",
+            "reference_pinyin": null,
+            "confirmed_pinyin": null,
+            "forced": false
+          }
+        ],
+        "tts_actual": [
           {
             "text": "上",
             "pinyin": "shang4",
-            "begin_ms": 8569,
-            "end_ms": 8894
+            "begin_ms": 213,
+            "end_ms": 538
           },
           {
             "text": "和",
             "pinyin": "he2",
-            "begin_ms": 8894,
-            "end_ms": 9103
+            "begin_ms": 538,
+            "end_ms": 747
           },
           {
             "text": "下",
             "pinyin": "xia4",
-            "begin_ms": 9103,
-            "end_ms": 9440
+            "begin_ms": 747,
+            "end_ms": 1084
           },
           {
             "text": "睦",
             "pinyin": "mu4",
-            "begin_ms": 9440,
-            "end_ms": 9695
+            "begin_ms": 1084,
+            "end_ms": 1339
           },
           {
             "text": "，",
             "pinyin": "PPP",
-            "begin_ms": 9695,
-            "end_ms": 9892
+            "begin_ms": 1339,
+            "end_ms": 1536
           },
           {
             "text": "夫",
             "pinyin": "fu1",
-            "begin_ms": 9892,
-            "end_ms": 10183
+            "begin_ms": 1536,
+            "end_ms": 1827
           },
           {
             "text": "唱",
             "pinyin": "chang4",
-            "begin_ms": 10183,
-            "end_ms": 10403
+            "begin_ms": 1827,
+            "end_ms": 2047
           },
           {
             "text": "妇",
             "pinyin": "fu4",
-            "begin_ms": 10403,
-            "end_ms": 10647
+            "begin_ms": 2047,
+            "end_ms": 2291
           },
           {
             "text": "随",
             "pinyin": "sui2",
-            "begin_ms": 10647,
-            "end_ms": 11007
+            "begin_ms": 2291,
+            "end_ms": 2651
           },
           {
             "text": "。",
             "pinyin": "PPP",
-            "begin_ms": 11007,
-            "end_ms": 11042
+            "begin_ms": 2651,
+            "end_ms": 2686
+          }
+        ]
+      }
+    },
+    {
+      "id": "verse-043",
+      "order": 5,
+      "text": "外受傅训，入奉母仪。",
+      "translation": "在外面，听老师讲道理。回到家，看看妈妈怎样说话、怎样做事，也能学到好多东西。",
+      "illustration": {
+        "title": "回家也能学",
+        "alt": "妈妈在书桌旁教女儿磨墨",
+        "src": "illustrations/043.webp",
+        "thumbnail": "illustrations/small/043.webp"
+      },
+      "speak_enabled": true,
+      "start_ms": 11244,
+      "end_ms": 14188,
+      "duration_ms": 2944,
+      "pronunciation": {
+        "tokens": [
+          {
+            "text": "外",
+            "reference_pinyin": "wai4",
+            "confirmed_pinyin": "wai4",
+            "forced": true
           },
+          {
+            "text": "受",
+            "reference_pinyin": "shou4",
+            "confirmed_pinyin": "shou4",
+            "forced": true
+          },
+          {
+            "text": "傅",
+            "reference_pinyin": "fu4",
+            "confirmed_pinyin": "fu4",
+            "forced": true
+          },
+          {
+            "text": "训",
+            "reference_pinyin": "xun4",
+            "confirmed_pinyin": "xun4",
+            "forced": true
+          },
+          {
+            "text": "，",
+            "reference_pinyin": null,
+            "confirmed_pinyin": null,
+            "forced": false
+          },
+          {
+            "text": "入",
+            "reference_pinyin": "ru4",
+            "confirmed_pinyin": "ru4",
+            "forced": true
+          },
+          {
+            "text": "奉",
+            "reference_pinyin": "feng4",
+            "confirmed_pinyin": "feng4",
+            "forced": true
+          },
+          {
+            "text": "母",
+            "reference_pinyin": "mu3",
+            "confirmed_pinyin": "mu3",
+            "forced": true
+          },
+          {
+            "text": "仪",
+            "reference_pinyin": "yi2",
+            "confirmed_pinyin": "yi2",
+            "forced": true
+          },
+          {
+            "text": "。",
+            "reference_pinyin": null,
+            "confirmed_pinyin": null,
+            "forced": false
+          }
+        ],
+        "tts_actual": [
           {
             "text": "外",
             "pinyin": "wai4",
-            "begin_ms": 11446,
-            "end_ms": 11724
+            "begin_ms": 202,
+            "end_ms": 480
           },
           {
             "text": "受",
             "pinyin": "shou4",
-            "begin_ms": 11724,
-            "end_ms": 11945
+            "begin_ms": 480,
+            "end_ms": 701
           },
           {
             "text": "傅",
             "pinyin": "fu4",
-            "begin_ms": 11945,
-            "end_ms": 12154
+            "begin_ms": 701,
+            "end_ms": 910
           },
           {
             "text": "训",
             "pinyin": "xvn4",
-            "begin_ms": 12154,
-            "end_ms": 12490
+            "begin_ms": 910,
+            "end_ms": 1246
           },
           {
             "text": "，",
             "pinyin": "PPP",
-            "begin_ms": 12490,
-            "end_ms": 12688
+            "begin_ms": 1246,
+            "end_ms": 1444
           },
           {
             "text": "入",
             "pinyin": "ru4",
-            "begin_ms": 12688,
-            "end_ms": 13071
+            "begin_ms": 1444,
+            "end_ms": 1827
           },
           {
             "text": "奉",
             "pinyin": "feng4",
-            "begin_ms": 13071,
-            "end_ms": 13315
+            "begin_ms": 1827,
+            "end_ms": 2071
           },
           {
             "text": "母",
             "pinyin": "mu3",
-            "begin_ms": 13315,
-            "end_ms": 13582
+            "begin_ms": 2071,
+            "end_ms": 2338
           },
           {
             "text": "仪",
             "pinyin": "yi2",
-            "begin_ms": 13582,
-            "end_ms": 13884
+            "begin_ms": 2338,
+            "end_ms": 2640
           },
           {
             "text": "。",
             "pinyin": "PPP",
-            "begin_ms": 13884,
-            "end_ms": 13953
+            "begin_ms": 2640,
+            "end_ms": 2709
+          }
+        ]
+      }
+    },
+    {
+      "id": "verse-044",
+      "order": 6,
+      "text": "诸姑伯叔，犹子比儿。",
+      "translation": "爸爸的姐妹是姑姑，哥哥是伯伯，弟弟是叔叔。他们疼爱侄子侄女，就像疼爱自己的孩子。",
+      "illustration": {
+        "title": "亲人的怀抱",
+        "alt": "孩子张开双臂，跑向迎接他的姑姑、伯伯和叔叔",
+        "src": "illustrations/044.webp",
+        "thumbnail": "illustrations/small/044.webp"
+      },
+      "speak_enabled": true,
+      "start_ms": 14188,
+      "end_ms": 17092,
+      "duration_ms": 2904,
+      "pronunciation": {
+        "tokens": [
+          {
+            "text": "诸",
+            "reference_pinyin": "zhu1",
+            "confirmed_pinyin": "zhu1",
+            "forced": true
           },
+          {
+            "text": "姑",
+            "reference_pinyin": "gu1",
+            "confirmed_pinyin": "gu1",
+            "forced": true
+          },
+          {
+            "text": "伯",
+            "reference_pinyin": "bo2",
+            "confirmed_pinyin": "bo2",
+            "forced": true
+          },
+          {
+            "text": "叔",
+            "reference_pinyin": "shu1",
+            "confirmed_pinyin": "shu1",
+            "forced": true
+          },
+          {
+            "text": "，",
+            "reference_pinyin": null,
+            "confirmed_pinyin": null,
+            "forced": false
+          },
+          {
+            "text": "犹",
+            "reference_pinyin": "you2",
+            "confirmed_pinyin": "you2",
+            "forced": true
+          },
+          {
+            "text": "子",
+            "reference_pinyin": "zi3",
+            "confirmed_pinyin": "zi3",
+            "forced": true
+          },
+          {
+            "text": "比",
+            "reference_pinyin": "bi3",
+            "confirmed_pinyin": "bi3",
+            "forced": true
+          },
+          {
+            "text": "儿",
+            "reference_pinyin": "er2",
+            "confirmed_pinyin": "er2",
+            "forced": true
+          },
+          {
+            "text": "。",
+            "reference_pinyin": null,
+            "confirmed_pinyin": null,
+            "forced": false
+          }
+        ],
+        "tts_actual": [
           {
             "text": "诸",
             "pinyin": "zhu1",
-            "begin_ms": 14423,
-            "end_ms": 14679
+            "begin_ms": 235,
+            "end_ms": 491
           },
           {
             "text": "姑",
             "pinyin": "gu1",
-            "begin_ms": 14679,
-            "end_ms": 14876
+            "begin_ms": 491,
+            "end_ms": 688
           },
           {
             "text": "伯",
             "pinyin": "bo2",
-            "begin_ms": 14876,
-            "end_ms": 15097
+            "begin_ms": 688,
+            "end_ms": 909
           },
           {
             "text": "叔",
             "pinyin": "shu1",
-            "begin_ms": 15097,
-            "end_ms": 15433
+            "begin_ms": 909,
+            "end_ms": 1245
           },
           {
             "text": "，",
             "pinyin": "PPP",
-            "begin_ms": 15433,
-            "end_ms": 15631
+            "begin_ms": 1245,
+            "end_ms": 1443
           },
           {
             "text": "犹",
             "pinyin": "you2",
-            "begin_ms": 15631,
-            "end_ms": 16095
+            "begin_ms": 1443,
+            "end_ms": 1907
           },
           {
             "text": "子",
             "pinyin": "zi2",
-            "begin_ms": 16095,
-            "end_ms": 16304
+            "begin_ms": 1907,
+            "end_ms": 2116
           },
           {
             "text": "比",
             "pinyin": "bi3",
-            "begin_ms": 16304,
-            "end_ms": 16548
+            "begin_ms": 2116,
+            "end_ms": 2360
           },
           {
             "text": "儿",
             "pinyin": "er2",
-            "begin_ms": 16548,
-            "end_ms": 16850
+            "begin_ms": 2360,
+            "end_ms": 2662
           },
           {
             "text": "。",
             "pinyin": "PPP",
-            "begin_ms": 16850,
-            "end_ms": 16896
+            "begin_ms": 2662,
+            "end_ms": 2708
+          }
+        ]
+      }
+    },
+    {
+      "id": "verse-045",
+      "order": 7,
+      "text": "孔怀兄弟，同气连枝。",
+      "translation": "兄弟姐妹就像从同一棵树上长出来的枝丫。长的方向不一样，根却连在一起，要彼此关心。",
+      "illustration": {
+        "title": "同一棵树上的枝丫",
+        "alt": "兄弟俩坐在分叉的梨树上分享果子",
+        "src": "illustrations/045.webp",
+        "thumbnail": "illustrations/small/045.webp"
+      },
+      "speak_enabled": true,
+      "start_ms": 17092,
+      "end_ms": 19981,
+      "duration_ms": 2889,
+      "pronunciation": {
+        "tokens": [
+          {
+            "text": "孔",
+            "reference_pinyin": "kong3",
+            "confirmed_pinyin": "kong3",
+            "forced": true
           },
+          {
+            "text": "怀",
+            "reference_pinyin": "huai2",
+            "confirmed_pinyin": "huai2",
+            "forced": true
+          },
+          {
+            "text": "兄",
+            "reference_pinyin": "xiong1",
+            "confirmed_pinyin": "xiong1",
+            "forced": true
+          },
+          {
+            "text": "弟",
+            "reference_pinyin": "di4",
+            "confirmed_pinyin": "di4",
+            "forced": true
+          },
+          {
+            "text": "，",
+            "reference_pinyin": null,
+            "confirmed_pinyin": null,
+            "forced": false
+          },
+          {
+            "text": "同",
+            "reference_pinyin": "tong2",
+            "confirmed_pinyin": "tong2",
+            "forced": true
+          },
+          {
+            "text": "气",
+            "reference_pinyin": "qi4",
+            "confirmed_pinyin": "qi4",
+            "forced": true
+          },
+          {
+            "text": "连",
+            "reference_pinyin": "lian2",
+            "confirmed_pinyin": "lian2",
+            "forced": true
+          },
+          {
+            "text": "枝",
+            "reference_pinyin": "zhi1",
+            "confirmed_pinyin": "zhi1",
+            "forced": true
+          },
+          {
+            "text": "。",
+            "reference_pinyin": null,
+            "confirmed_pinyin": null,
+            "forced": false
+          }
+        ],
+        "tts_actual": [
           {
             "text": "孔",
             "pinyin": "kong3",
-            "begin_ms": 17288,
-            "end_ms": 17637
+            "begin_ms": 196,
+            "end_ms": 545
           },
           {
             "text": "怀",
             "pinyin": "huai2",
-            "begin_ms": 17637,
-            "end_ms": 17869
+            "begin_ms": 545,
+            "end_ms": 777
           },
           {
             "text": "兄",
             "pinyin": "xiong1",
-            "begin_ms": 17869,
-            "end_ms": 18101
+            "begin_ms": 777,
+            "end_ms": 1009
           },
           {
             "text": "弟",
             "pinyin": "di4",
-            "begin_ms": 18101,
-            "end_ms": 18426
+            "begin_ms": 1009,
+            "end_ms": 1334
           },
           {
             "text": "，",
             "pinyin": "PPP",
-            "begin_ms": 18426,
-            "end_ms": 18623
+            "begin_ms": 1334,
+            "end_ms": 1531
           },
           {
             "text": "同",
             "pinyin": "tong2",
-            "begin_ms": 18623,
-            "end_ms": 18902
+            "begin_ms": 1531,
+            "end_ms": 1810
           },
           {
             "text": "气",
             "pinyin": "qi4",
-            "begin_ms": 18902,
-            "end_ms": 19169
+            "begin_ms": 1810,
+            "end_ms": 2077
           },
           {
             "text": "连",
             "pinyin": "lian2",
-            "begin_ms": 19169,
-            "end_ms": 19355
+            "begin_ms": 2077,
+            "end_ms": 2263
           },
           {
             "text": "枝",
             "pinyin": "zhi1",
-            "begin_ms": 19355,
-            "end_ms": 19680
+            "begin_ms": 2263,
+            "end_ms": 2588
           },
           {
             "text": "。",
             "pinyin": "PPP",
-            "begin_ms": 19680,
-            "end_ms": 19773
+            "begin_ms": 2588,
+            "end_ms": 2681
+          }
+        ]
+      }
+    },
+    {
+      "id": "verse-046",
+      "order": 8,
+      "text": "交友投分，切磨箴规。",
+      "translation": "好朋友有说得来、玩得来的地方。一起学画时，你帮我看看竹叶，我也提醒你哪里还可以画得更好。",
+      "illustration": {
+        "title": "一起进步的朋友",
+        "alt": "两个孩子凑在一起，指着画上的竹叶讨论",
+        "src": "illustrations/046.webp",
+        "thumbnail": "illustrations/small/046.webp"
+      },
+      "speak_enabled": true,
+      "start_ms": 19981,
+      "end_ms": 23257,
+      "duration_ms": 3276,
+      "pronunciation": {
+        "tokens": [
+          {
+            "text": "交",
+            "reference_pinyin": "jiao1",
+            "confirmed_pinyin": "jiao1",
+            "forced": true
           },
+          {
+            "text": "友",
+            "reference_pinyin": "you3",
+            "confirmed_pinyin": "you3",
+            "forced": true
+          },
+          {
+            "text": "投",
+            "reference_pinyin": "tou2",
+            "confirmed_pinyin": "tou2",
+            "forced": true
+          },
+          {
+            "text": "分",
+            "reference_pinyin": "fen4",
+            "confirmed_pinyin": "fen4",
+            "forced": true
+          },
+          {
+            "text": "，",
+            "reference_pinyin": null,
+            "confirmed_pinyin": null,
+            "forced": false
+          },
+          {
+            "text": "切",
+            "reference_pinyin": "qie1",
+            "confirmed_pinyin": "qie1",
+            "forced": true
+          },
+          {
+            "text": "磨",
+            "reference_pinyin": "mo2",
+            "confirmed_pinyin": "mo2",
+            "forced": true
+          },
+          {
+            "text": "箴",
+            "reference_pinyin": "zhen1",
+            "confirmed_pinyin": "zhen1",
+            "forced": true
+          },
+          {
+            "text": "规",
+            "reference_pinyin": "gui1",
+            "confirmed_pinyin": "gui1",
+            "forced": true
+          },
+          {
+            "text": "。",
+            "reference_pinyin": null,
+            "confirmed_pinyin": null,
+            "forced": false
+          }
+        ],
+        "tts_actual": [
           {
             "text": "交",
             "pinyin": "jiao1",
-            "begin_ms": 20188,
-            "end_ms": 20490
+            "begin_ms": 207,
+            "end_ms": 509
           },
           {
             "text": "友",
             "pinyin": "you3",
-            "begin_ms": 20490,
-            "end_ms": 20664
+            "begin_ms": 509,
+            "end_ms": 683
           },
           {
             "text": "投",
             "pinyin": "tou2",
-            "begin_ms": 20664,
-            "end_ms": 20955
+            "begin_ms": 683,
+            "end_ms": 974
           },
           {
             "text": "分",
             "pinyin": "fen4",
-            "begin_ms": 20955,
-            "end_ms": 21303
+            "begin_ms": 974,
+            "end_ms": 1322
           },
           {
             "text": "，",
             "pinyin": "PPP",
-            "begin_ms": 21303,
-            "end_ms": 21500
+            "begin_ms": 1322,
+            "end_ms": 1519
           },
           {
             "text": "切",
             "pinyin": "qie1",
-            "begin_ms": 21500,
-            "end_ms": 21837
+            "begin_ms": 1519,
+            "end_ms": 1856
           },
           {
             "text": "磨",
             "pinyin": "mo2",
-            "begin_ms": 21837,
-            "end_ms": 22058
+            "begin_ms": 1856,
+            "end_ms": 2077
           },
           {
             "text": "箴",
             "pinyin": "zhen1",
-            "begin_ms": 22058,
-            "end_ms": 22255
+            "begin_ms": 2077,
+            "end_ms": 2274
           },
           {
             "text": "规",
             "pinyin": "gui1",
-            "begin_ms": 22255,
-            "end_ms": 22557
+            "begin_ms": 2274,
+            "end_ms": 2576
           },
           {
             "text": "。",
             "pinyin": "PPP",
-            "begin_ms": 22557,
-            "end_ms": 22650
-          },
-          {
-            "text": "",
-            "pinyin": "SIL",
-            "begin_ms": 22650,
-            "end_ms": 23253
+            "begin_ms": 2576,
+            "end_ms": 2669
           }
         ]
       }
     }
-  ]
+  ],
+  "legacy_segment_id": "01a2b551-5c7d-7381-a925-cece6467f86a"
 }

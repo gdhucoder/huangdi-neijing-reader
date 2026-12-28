@@ -11,6 +11,7 @@ export interface PronunciationTiming {
 
 export interface ReaderSegment {
   id: string
+  illustration?: { title: string; alt: string; src: string; thumbnail: string }
   order: number
   text: string
   speakable: boolean
@@ -23,6 +24,7 @@ export interface ReaderSegment {
 
 export interface ReaderChapter {
   id: string
+  legacySegmentId?: string
   order: number
   collection?: string
   title: string

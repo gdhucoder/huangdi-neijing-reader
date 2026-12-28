@@ -45,6 +45,14 @@ export function ChapterPage() {
   const chapterIndex = book && chapter ? book.chapters.findIndex((candidate) => candidate.id === chapter.id) : -1
   const previousChapter = chapterIndex > 0 ? book?.chapters[chapterIndex - 1] : undefined
   const nextChapter = chapterIndex >= 0 ? book?.chapters[chapterIndex + 1] : undefined
+  const nextPicture = nextChapter?.segments[0]?.illustration
+  const illustrated = Boolean(chapter?.segments[0]?.illustration)
+  useEffect(() => {
+    if (!nextPicture) return
+    const image = new Image()
+    image.fetchPriority = 'low'
+    image.src = nextPicture.src
+  }, [nextPicture])
   const nextOffsetMs = continuousSelection && nextChapter?.audioUrl === chapter?.audioUrl ? nextChapter?.audioOffsetMs : undefined
   const persist = useCallback((segment: ReaderSegment | null, positionMs: number) => { if (!book || !chapter) return; const target = segment ?? lastSegment.current; if (!target) return; lastSegment.current = target; lastPosition.current = positionMs; saveProgress({ bookId: book.id, chapterId: chapter.id, segmentId: target.id, audioPositionMs: positionMs }) }, [book, chapter])
   const onActive = useCallback((segment: ReaderSegment | null, positionMs: number) => { if (segment) { lastSegment.current = segment; setActiveSegmentId(segment.id); persist(segment, positionMs) } }, [persist])
@@ -290,14 +298,14 @@ export function ChapterPage() {
     // Always bring a newly reached segment into view. Within the same segment
     // we keep the softer guard-band behaviour so the page does not constantly
     // move for every character.
-    if (segmentChanged || box.top < topGuard || box.bottom > bottomGuard) scrollToFollowPosition(target)
-  }, [activeSegmentId, activeCharacterIndex, autoFollow, pausedFollow])
+    if ((segmentChanged && !illustrated) || box.top < topGuard || box.bottom > bottomGuard) scrollToFollowPosition(target)
+  }, [activeSegmentId, activeCharacterIndex, autoFollow, pausedFollow, illustrated])
   if (error) return <ErrorScreen message={error} />; if (!book) return <LoadingScreen />; if (!chapter) return <ErrorScreen message="未找到这一篇。" />
   const canPlay = Boolean(chapter.audioUrl && chapter.timelineValid && audio.playable.length)
   const returnToAudio = () => { if (!activeSegmentId) return; setPausedFollow(false); const target = document.getElementById(activeCharacterIndex >= 0 ? `character-${activeSegmentId}-${activeCharacterIndex}` : `segment-${activeSegmentId}`); if (target) scrollToFollowPosition(target) }
   const selectChapter = (nextChapterId: string) => { setDirectoryOpen(false); if (nextChapterId !== chapter.id) navigate(`/book/${routeBookId}/chapter/${nextChapterId}`) }
   return (
-    <main className="chapter-page" data-paper={paper}>
+    <main className={illustrated ? 'chapter-page picture-page' : 'chapter-page'} data-paper={paper}>
       <header className="reader-header">
         <button className="icon-button" onClick={() => navigate(`/book/${routeBookId}`)} aria-label="返回目录"><Icon name="back" size={23} /></button>
         <h1 aria-label={chapter.title}>

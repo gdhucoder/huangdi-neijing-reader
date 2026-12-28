@@ -6,7 +6,7 @@ import type { RawBundle } from '../src/content/bundleLoader'
 import { validPronunciation } from '../src/utils/pinyin'
 
 describe('formal AncientMedicalTTS bundle', () => {
-  it('divides the Thousand Character Classic into 16 annotated sections on a single timeline', () => {
+  it('divides the Thousand Character Classic into 125 illustrated sentences on a single timeline', () => {
     const root = resolve(process.cwd(), 'public/books/qianziwen-v01')
     const catalog = JSON.parse(readFileSync(resolve(root, '../catalog.json'), 'utf8'))
     const manifest = JSON.parse(readFileSync(resolve(root, 'manifest.json'), 'utf8'))
@@ -19,10 +19,11 @@ describe('formal AncientMedicalTTS bundle', () => {
       return chapter
     })
     const sections = adaptBundle({ manifest, book, chapters, baseUrl: '/books/qianziwen-v01/' } as RawBundle).chapters
-    expect(sections).toHaveLength(16)
-    expect(new Set(sections.map(({ id }) => id)).size).toBe(16)
-    expect(new Set(sections.map(({ segments }) => segments[0].translation)).size).toBe(16)
-    expect(sections.map(({ title }) => title.slice(0, 4))).toEqual([
+    expect(sections).toHaveLength(125)
+    expect(new Set(sections.map(({ id }) => id)).size).toBe(125)
+    expect(new Set(sections.map(({ segments }) => segments[0].translation)).size).toBe(125)
+    expect(new Set(sections.map(({ segments }) => segments[0].illustration?.src)).size).toBe(125)
+    expect(sections.filter(page => page.legacySegmentId).map(page => page.segments[0].text.slice(0, 4))).toEqual([
       '天地玄黄', '海咸河淡', '盖此身发', '德建名立', '资父事君', '学优登仕', '仁慈隐恻', '都邑华夏',
       '右通广内', '磻溪伊尹', '九州禹迹', '治本于农', '省躬讥诫', '耽读玩市', '嫡后嗣续', '年矢每催',
     ])
@@ -38,7 +39,18 @@ describe('formal AncientMedicalTTS bundle', () => {
       expect(segment.startMs).toBe(0)
       expect(segment.endMs).toBeLessThanOrEqual(chapter.audioDurationMs!)
       expect(segment.translation?.trim()).toBeTruthy()
-      expect(segment.text.startsWith(chapter.title)).toBe(true)
+      expect(segment.text).toMatch(/^\p{Script=Han}{4}，\p{Script=Han}{4}。$/u)
+      expect(chapter.subtitle).toBe(segment.text)
+      expect(chapter.title).toBe(segment.illustration?.title)
+      expect(segment.illustration?.alt.trim()).toBeTruthy()
+      const file = String(index + 1).padStart(3, '0') + '.webp'
+      expect(segment.illustration?.src).toBe('/books/qianziwen-v01/illustrations/' + file)
+      expect(segment.illustration?.thumbnail).toBe('/books/qianziwen-v01/illustrations/small/' + file)
+      for (const folder of ['illustrations', 'illustrations/small']) {
+        expect(readFileSync(resolve(root, folder, file)).toString('ascii', 8, 12)).toBe('WEBP')
+      }
+      expect(segment.pronunciationTimings?.[0].startMs).toBeGreaterThanOrEqual(0)
+      expect(segment.endMs).toBe(chapter.audioDurationMs)
       expect(validPronunciation(segment.pronunciationTokens, segment.text)).toBe(true)
       expect(segment.pronunciationTimings?.map(({ text }) => text).join('')).toBe(segment.text)
       expect(segment.pronunciationTimings?.at(-1)?.endMs).toBeLessThanOrEqual(segment.endMs!)

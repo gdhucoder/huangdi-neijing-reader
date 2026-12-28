@@ -37,6 +37,16 @@ export function readBookProgress(book: ReaderBook): ReadingProgress | null {
   if (!progress) return null
   const current = book.chapters.find((chapter) => chapter.id === progress.chapterId)
   if (current?.segments.some((segment) => segment.id === progress.segmentId)) return progress
+  // In the previous edition offsets were relative to a group of verses.
+  // Older full-text bookmarks used the same segment IDs but absolute time.
+  const group = book.chapters.find(chapter => chapter.legacySegmentId === progress.segmentId)
+  if (group && group.audioOffsetMs !== undefined) {
+    const absolute = progress.audioPositionMs + (current === group ? group.audioOffsetMs : 0)
+    const page = book.chapters.findLast(chapter => chapter.audioOffsetMs !== undefined && chapter.audioOffsetMs <= absolute)
+    if (page && page.audioOffsetMs !== undefined) {
+      return { ...progress, chapterId: page.id, segmentId: page.segments[0].id, audioPositionMs: absolute - page.audioOffsetMs }
+    }
+  }
   const moved = book.chapters.find((chapter) =>
     chapter.audioOffsetMs !== undefined && chapter.segments.some((segment) => segment.id === progress.segmentId))
   if (!moved || moved.audioOffsetMs === undefined) return null
